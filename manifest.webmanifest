@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "VC School Fee Structure",
+ "short_name": "VC School Fee",
+ "description": "Virat Children Academy, Kuchaman City: Annual Fee Structure 2027-28",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b2468",
+ "theme_color": "#14399a",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
