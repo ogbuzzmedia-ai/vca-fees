@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>VC School Fee Structure</title>
 <meta name="description" content="Virat Children Academy, Kuchaman City: Annual Fee Structure 2027-28 (CBSE and RBSE).">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-ios.png">
-<meta name="theme-color" content="#14399a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VC School Fee"><meta name="format-detection" content="telephone=no">
+<script src="sheet.js"></script><meta name="theme-color" content="#14399a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VC School Fee"><meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Cinzel:wght@700&family=Noto+Serif+Devanagari:wght@400;700&display=swap">
 <style>
@@ -122,7 +122,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 <h2>See your child’s fee</h2>
 <form id="info" novalidate><p class="step">Please fill in these details first. Then choose the class and board.</p>
 <label class="fld" for="child"><b>Child’s name</b><input id="child" name="child" type="text" maxlength="60" autocomplete="off" aria-describedby="e-child"><em id="e-child" hidden></em></label><label class="fld" for="father"><b>Father’s name</b><input id="father" name="father" type="text" maxlength="60" autocomplete="off" aria-describedby="e-father"><em id="e-father" hidden></em></label><label class="fld" for="mobile"><b>Mobile number</b><input id="mobile" name="mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="e-mobile"><em id="e-mobile" hidden></em></label><label class="fld" for="place"><b>Where are you from? (village or city)</b><input id="place" name="place" type="text" maxlength="80" autocomplete="off" aria-describedby="e-place"><em id="e-place" hidden></em></label>
-<button type="submit" class="next">Continue</button><p class="why">These details are only printed on your slip. They are not sent anywhere.</p></form>
+<button type="submit" class="next">Continue</button><p class="why" id="why">These details are only printed on your slip. They are not sent anywhere.</p></form>
 <div class="kid" id="kid" hidden><p id="kidt"></p><button type="button" id="edit">Edit</button></div>
 <div id="steps" hidden>
 <fieldset><legend>Choose a class</legend><div class="cls"><label class="w5"><input type="radio" name="cls" id="cls-nursery" value="nursery"><span><b>Nursery to K.G.</b></span></label><label class=""><input type="radio" name="cls" id="cls-1" value="1"><span><b>1</b><i>I</i></span></label><label class=""><input type="radio" name="cls" id="cls-2" value="2"><span><b>2</b><i>II</i></span></label><label class=""><input type="radio" name="cls" id="cls-3" value="3"><span><b>3</b><i>III</i></span></label><label class=""><input type="radio" name="cls" id="cls-4" value="4"><span><b>4</b><i>IV</i></span></label><label class=""><input type="radio" name="cls" id="cls-5" value="5"><span><b>5</b><i>V</i></span></label><label class=""><input type="radio" name="cls" id="cls-6" value="6"><span><b>6</b><i>VI</i></span></label><label class=""><input type="radio" name="cls" id="cls-7" value="7"><span><b>7</b><i>VII</i></span></label><label class=""><input type="radio" name="cls" id="cls-8" value="8"><span><b>8</b><i>VIII</i></span></label><label class=""><input type="radio" name="cls" id="cls-9" value="9"><span><b>9</b><i>IX</i></span></label><label class=""><input type="radio" name="cls" id="cls-10" value="10"><span><b>10</b><i>X</i></span></label><label class="st"><input type="radio" name="cls" id="cls-11arts" value="11arts"><span><b>11 Arts</b><i>XI</i></span></label><label class="st"><input type="radio" name="cls" id="cls-11science" value="11science"><span><b>11 Science</b><i>XI</i></span></label><label class="st"><input type="radio" name="cls" id="cls-12arts" value="12arts"><span><b>12 Arts</b><i>XII</i></span></label><label class="st"><input type="radio" name="cls" id="cls-12science" value="12science"><span><b>12 Science</b><i>XII</i></span></label></div></fieldset>
@@ -239,6 +239,7 @@ const INST=['I Installment (Admission Time)','II Installment (July)','III Instal
 const TAG='ये आपके बच्चे की फीस है',TAGH='ये आपके बच्चे की हॉस्टल फीस है';
 const INFO=['child','father','mobile','place'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let changed=null;      /* app.js: saves the choices in the school's own list */
 const show=b=>{all('.board').forEach(x=>x.hidden=x.id!==b);all('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b))};
 const ready=()=>!!(S.ok&&S.cls&&S.board&&(S.board==='cbse'||S.medium));
 
@@ -266,6 +267,7 @@ function count(to){
 }
 
 function draw(){
+  changed?.();
   for(const k of INFO)if($(k).value!==S[k])$(k).value=S[k];
   $('info').hidden=S.ok;$('kid').hidden=$('steps').hidden=!S.ok;$('kidt').innerHTML=`<b>${esc(S.child)}</b><br>${hi('Father:')} ${esc(S.father)} | ${esc(S.mobile)} | ${esc(S.place)}`;
   const c=D.cls.find(x=>x.id===S.cls),nur=!!c&&c.h<0;
@@ -393,7 +395,7 @@ async function out(){
 }
 function openSlip(){back=document.activeElement;slip();quote.hidden=false;document.body.classList.add('quoting');document.head.append(sheet);rest(true);document.documentElement.style.overflow='hidden';const p=$('slip'),m=p.querySelector('.rm');p.classList.remove('tight');if(m.offsetTop+m.offsetHeight>p.clientHeight-36)p.classList.add('tight');fit();quote.scrollTop=0;$('qclose').focus()}
 function closeSlip(){quote.hidden=true;document.body.classList.remove('quoting');sheet.remove();rest(false);document.documentElement.style.overflow='';back?.focus?.({preventScroll:true})}
-document.addEventListener('click',e=>{if(e.target.closest('#pr,[data-slip]')){openSlip();if($('qprint'))out()}});
+document.addEventListener('click',e=>{if(e.target.closest('#pr,[data-slip]')){changed?.(true);openSlip();if($('qprint'))out()}});
 $('qclose').addEventListener('click',closeSlip);$('qprint')?.addEventListener('click',out);$('qnew')?.addEventListener('click',()=>location.reload());addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!quote.hidden)closeSlip()});
 
@@ -406,11 +408,31 @@ const go=()=>{const h=location.hash.slice(1),b=h.match(/^(cbse|rbse)/);if(b){sho
 addEventListener('hashchange',go);
 const start=d=>{for(const k in S)if(typeof d?.[k]===typeof S[k])S[k]=d[k];if(S.board)show(S.board);draw()};
 start({});go();if(window.JOB){start({...JOB,ok:true});openSlip()}
-const VERSION="dcd0e9ca54ac";
+const VERSION="f7e33c51cec7";
 /* ---- only on the school's own website: home-screen app and updates that arrive by themselves ---- */
 if('serviceWorker' in navigator&&!window.DIRECT&&!window.JOB&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 const mem={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
-const kept=mem.get('keep');if(kept){mem.del('keep');try{start(JSON.parse(kept))}catch{}}
+/* the school's own list: from Continue on, the details and choices are saved in the school's Google Sheet. Its address is in sheet.js; without it nothing is sent */
+const LIST=!window.JOB&&/^https?:$/.test(location.protocol)&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SHEET||'')?window.SHEET:'';
+let entry=null,saved='',sending=false,wait=0,fails=0;
+if(LIST)$('why').textContent='When you press Continue, these details and your choices are saved in the school’s own list. Only the school can see it.';
+const kept=mem.get('keep');if(kept){mem.del('keep');try{entry=JSON.parse(mem.get('entry'));start(JSON.parse(kept))}catch{}}
+function record(){
+  if(!entry||entry.child!==S.child){entry={id:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),child:S.child,slip:false};mem.set('entry',JSON.stringify(entry))}      /* another child: a new line in the list */
+  const o={id:entry.id,child:S.child,father:S.father,mobile:S.mobile,place:S.place};if(!ready())return o;
+  const r=calc();return{...o,cls:r.c.name,board:S.board,medium:S.board==='rbse'?S.medium:'',stay:S.stay,adm:r.host?'':S.adm,other:r.move?S.other:'',sports:S.sport.includes('none')?['No sports']:r.games.map(g=>g[0]),total:r.total,month:r.month,slip:entry.slip};
+}
+async function save(leaving){
+  clearTimeout(wait);if(!LIST||!S.ok||(sending&&!leaving))return;
+  const o=record(),now=JSON.stringify(o);if(now===saved)return;sending=true;let ok=false;
+  try{const r=await(await fetch(LIST,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({do:'save',n:Date.now(),...o}),keepalive:true,signal:AbortSignal.timeout?.(40000)})).json();ok=r.ok||r.why==='bad'}catch{}
+  sending=false;clearTimeout(wait);if(ok){saved=now;fails=0}else if(++fails>20)return;
+  if(S.ok&&JSON.stringify(record())!==saved)wait=setTimeout(save,ok?1500:[4,6,10,15,30][Math.min(fails,5)-1]*1000);
+}
+if(LIST){
+  changed=slip=>{if(slip&&S.ok){record();entry.slip=true;mem.set('entry',JSON.stringify(entry))}clearTimeout(wait);wait=setTimeout(save,slip?100:2000)};changed();
+  addEventListener('pagehide',()=>save(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});addEventListener('online',()=>{fails=0;save()});
+}
 /* an app left open for days: when it comes back to the front, ask the website for its version and reload if it is newer, keeping what was typed */
 const fresh=async()=>{
   if(document.hidden||!quote.hidden||!/^https?:$/.test(location.protocol))return;

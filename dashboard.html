@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VC School Fee Dashboard</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14399a"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-ios.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Cinzel:wght@700&family=Noto+Serif+Devanagari:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#14399a;--d:#0b2468;--m:#5b78c4;--g:#c49a3a;--pale:#f6dc96;--cream:#fbf3dd;--ink:#1e2433;--soft:#5d6679;--hair:#c9d2ea;--r:#b5121f;--f:Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;background:#fff;color:var(--ink);font:17px/1.45 var(--f);font-variant-numeric:lining-nums tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+/* the door */
+#door{min-height:100vh;display:grid;place-items:center;background:var(--d);padding:20px}
+#door form{width:min(420px,100%);background:#fff;border-top:5px solid var(--g);border-radius:10px;padding:26px 26px 30px}
+#door img{display:block;width:150px;height:auto;margin:0 auto 14px}
+h1{font:700 25px/1.2 Cinzel,Cambria,serif;color:var(--b);margin:0;text-transform:uppercase}#door h1{text-align:center}
+#door label{display:block;margin:22px 0 6px;font-weight:700;color:var(--b)}
+.pw{display:flex;border:2px solid var(--m);border-radius:8px;overflow:hidden}.pw:focus-within{outline:3px solid var(--g);outline-offset:1px}.pw input{flex:1;border:0;outline:0!important;min-height:52px;padding:0 14px;font-size:19px;background:none}.pw button{border:0;background:none;padding:0 14px;color:var(--b);font-weight:700}
+.main{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:8px;background:var(--b);color:#fff;font-weight:700;font-size:19px}.main:disabled{background:var(--m);cursor:progress}
+.err{margin:14px 0 0;color:var(--r);font-weight:700}
+/* the list */
+.head{background:var(--b);color:#fff;border-bottom:4px solid var(--g)}.head .in{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.in{max-width:1500px;margin:auto;padding:0 22px}.head img{width:74px;height:auto;background:#fff;border-radius:6px;padding:5px;flex:none}.head h1{color:#fff;flex:1}.head h1 span{display:block;font:400 17px/1.4 var(--f);color:var(--pale);text-transform:none}
+.head button{min-height:44px;padding:0 16px;border:1.5px solid #fff;border-radius:8px;background:none;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}.days button{border:0;border-right:1px solid var(--hair);border-bottom:4px solid transparent;background:none;padding:14px 16px 10px;text-align:left;line-height:1.2;display:grid;align-content:start}
+.days button:last-child{border-right:0}.days b{display:block;font-size:32px;color:var(--b)}.days button[aria-pressed=true]{background:var(--cream);border-bottom-color:var(--g)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:18px 0 14px}.tools label{font-size:15px;color:var(--soft)}.tools label.wide{flex:1 1 240px}.tools input,.tools select{display:block;width:100%;min-height:46px;margin-top:3px;padding:0 12px;border:1.5px solid var(--m);border-radius:8px;background:#fff;font-size:17px;color:var(--ink)}
+.do{display:flex;gap:10px}.do button{min-height:46px;padding:0 20px;border:0;border-radius:8px;background:var(--b);color:#fff;font-weight:700;white-space:nowrap}.do button:disabled{background:#d7ddeb;color:var(--soft);cursor:default}
+.say{margin:0 0 12px;color:var(--soft)}.say.bad{color:var(--r);font-weight:700}
+table{width:100%;border-collapse:collapse;border-bottom:2px solid var(--b);margin-bottom:40px}caption{display:none}
+th,td{padding:10px 10px;text-align:left;vertical-align:top;line-height:1.35}thead th{position:sticky;top:0;background:var(--b);color:#fff;border-bottom:3px solid var(--g);white-space:nowrap}
+tbody tr{border-top:1px solid var(--hair)}tbody tr:nth-child(even){background:#f3f6fd}td small{display:block;font-size:15px;color:var(--soft)}td b{overflow-wrap:anywhere}.nw{white-space:nowrap}.child{color:var(--b);font-size:18px}
+.num{text-align:right;white-space:nowrap}td.num b{font-size:18px;color:var(--b)}td a{color:var(--b);white-space:nowrap;text-underline-offset:3px}.none{color:var(--soft)}
+#paper{display:none}
+@media screen and (max-width:860px){.in{padding:0 14px}.head img{width:58px}h1{font-size:20px}.head .in{flex-wrap:wrap;gap:12px}.head h1{flex:1 1 calc(100% - 80px)}.head h1 span{font-size:15px}.head button{flex:1 1 40%}
+ .days b{font-size:25px}.days button{padding:10px 8px 8px;font-size:15px}.tools label:not(.wide){flex:1 1 90px}.tools select{padding:0 6px}.tools label.wide{flex-basis:100%}.do{flex:1 1 100%}.do button{flex:1;padding:0 8px}
+ table,tbody{display:block;border:0}thead{display:none}tbody tr,tbody tr:nth-child(even){display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;background:#fff;border:1px solid var(--hair);border-left:5px solid var(--b);border-radius:8px;padding:12px 14px;margin-bottom:12px}td{display:block;padding:3px 0}td.k{display:none}td.when{order:9;grid-column:1/-1;font-size:15px;color:var(--soft)}td.when small{display:inline;margin-left:.5em}td.sp{order:3}td.num{order:4;text-align:left}td.num b{font-size:21px}td.done{order:5;align-self:center}td.done span::after{content:" Print pressed"}td:empty{display:none}}
+@page{size:A4 landscape;margin:10mm}
+@media print{body{font-size:11.5px;min-height:0}.head,.days,.tools,.say,#door{display:none!important}.in{max-width:none;padding:0}#paper{display:flex;justify-content:space-between;align-items:end;border-bottom:2.5px solid var(--g);padding-bottom:3mm;margin-bottom:4mm}#paper h2{font:700 20px/1.2 Cinzel,Cambria,serif;color:var(--b);margin:0;text-transform:uppercase}#paper p{margin:0;font-size:12.5px}
+ table{display:table;margin:0;border:1px solid var(--b)}thead{display:table-header-group}tbody{display:table-row-group}tbody tr,tbody tr:nth-child(even){display:table-row;background:none;break-inside:avoid;border-top:1px solid #9aa9d0}th,td,td.k{display:table-cell;padding:4px 6px}thead th{position:static;background:#e9eefb;color:var(--b);border-bottom:2px solid var(--b)}td small{font-size:10.5px;color:#333}.child,td.num b{font-size:12.5px}td a{color:inherit;text-decoration:none}}
+</style><script src="sheet.js"></script></head><body>
+<div id="door"><form id="login"><img src="img/logo.webp" width="520" height="428" alt="Virat Children Academy crest"><h1>Fee Dashboard</h1>
+<div id="ask"><input type="text" name="username" value="VC School Fee" autocomplete="username" hidden><label for="pass">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password" maxlength="200" required><button type="button" id="eye" aria-pressed="false">Show</button></div>
+<button type="submit" class="main" id="enter">Open</button></div><p class="err" id="err" role="alert" hidden></p></form></div>
+<div id="desk" hidden>
+<header class="head"><div class="in"><img src="img/logo.webp" width="520" height="428" alt=""><h1>Virat Children Academy<span>Fee Dashboard: what parents filled in</span></h1><button type="button" id="again">Refresh</button><button type="button" id="leave">Log out</button></div></header>
+<div class="in"><div class="days" id="days" role="group" aria-label="Which days"></div>
+<div class="tools"><label class="wide">Search by name, mobile or place<input type="search" id="q" autocomplete="off"></label><label>Class<select id="cls"></select></label><label>Board<select id="board"><option value="">All</option><option>CBSE</option><option>RBSE</option></select></label><label>Hostel<select id="stay"><option value="">All</option><option value="Day">Day Scholar</option><option value="Hostel">Hostel</option></select></label>
+<div class="do"><button type="button" id="xl">Download Excel</button><button type="button" id="pr">Print</button></div></div>
+<p class="say" id="say" role="status"></p>
+<div id="paper"><h2>Virat Children Academy</h2><p id="ptxt"></p></div>
+<table id="t"><caption>What parents filled in</caption><thead><tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Child and father</th><th scope="col">Mobile</th><th scope="col">From</th><th scope="col">Class and board</th><th scope="col">Hostel and admission</th><th scope="col">Sports</th><th scope="col" class="num">Total fee for the year</th><th scope="col">Print</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),URL_=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SHEET||'')?window.SHEET:'';
+if(top!==self)document.body.replaceChildren();      /* never inside somebody else's page */
+const KEY=['date','changed','child','father','mobile','place','cls','board','medium','stay','adm','other','sports','total','month','slip'];
+const IST=19800000,day=ms=>Math.floor((ms+IST)/864e5),show=(ms,o)=>new Date(ms).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',...o}),rs=n=>'₹\u00a0'+n.toLocaleString('en-IN')+'/-';
+const DAY={day:'numeric',month:'short',year:'numeric'},TIME={hour:'numeric',minute:'2-digit',hour12:true};
+const SAY={wrong:'This password is not right. Please try again.',wait:'Too many wrong passwords. Please try again after 15 minutes.',setup:'The password is not set yet. Please set it in the Google Sheet: menu “VC School”.',busy:'The Google Sheet is busy. Please try again in a minute.',login:'Please enter the password again.',net:'The Google Sheet did not answer. Please check the internet and try again.'};
+const mem={get(){try{return sessionStorage.getItem('dash')||''}catch{return''}},set(v){try{v?sessionStorage.setItem('dash',v):sessionStorage.removeItem('dash')}catch{}}};
+let token=mem.get(),all=[],span='all',timer=0;
+
+async function call(o){
+  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000);
+  try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:stop.signal});return await r.json()}catch{return{ok:false,why:'net'}}finally{clearTimeout(t)}
+}
+const fail=why=>{$('err').textContent=SAY[why]||SAY.net;$('err').hidden=!why};
+function door(why){token='';mem.set('');all=[];clearInterval(timer);$('rows').replaceChildren();$('desk').hidden=true;$('door').hidden=false;$('pass').value='';fail(why);$('pass').focus()}
+function take(r){all=r.rows.map(x=>Object.fromEntries(x.map((v,i)=>[KEY[i],v]))).sort((a,b)=>(b.date||0)-(a.date||0));choices();draw()}
+function open(r){$('door').hidden=true;$('desk').hidden=false;take(r);clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load(true)},60000)}
+async function load(quiet){
+  if(!token)return;if(!quiet){$('again').disabled=true;$('again').textContent='Wait…'}
+  const r=await call({do:'list',token});$('again').disabled=false;$('again').textContent='Refresh';
+  if(!token)return;if(r.ok)return $('desk').hidden?open(r):take(r);
+  if(r.why==='login'||$('desk').hidden)return door(r.why);if(!quiet){$('say').textContent=SAY[r.why]||SAY.net;$('say').classList.add('bad')}
+}
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('enter');if(b.disabled)return;b.disabled=true;b.textContent='Opening…';fail('');
+  const r=await call({do:'login',pass:$('pass').value});b.disabled=false;b.textContent='Open';
+  if(!r.ok){fail(r.why);$('pass').select();return}
+  token=r.token;mem.set(token);$('pass').value='';open(r);
+});
+$('eye').addEventListener('click',()=>{const on=$('pass').type==='password';$('pass').type=on?'text':'password';$('eye').textContent=on?'Hide':'Show';$('eye').setAttribute('aria-pressed',on)});
+$('leave').addEventListener('click',()=>{if(token)call({do:'logout',token});door('')});
+$('again').addEventListener('click',()=>load());
+
+/* ---- what is shown ---- */
+const SPAN={all:['All',()=>true],today:['Today',d=>d===day(Date.now())],week:['Last 7 days',d=>d>day(Date.now())-7],month:['Last 30 days',d=>d>day(Date.now())-30]};
+const inSpan=(r,k)=>SPAN[k][1](day(r.date||0));
+const ROM=['Nursery','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'],rank=c=>ROM.indexOf(c.replace(/^Class /,'').split(' ')[0])+(/Science/.test(c)?.5:0);
+function choices(){
+  const was=$('cls').value,c=[...new Set(all.map(r=>r.cls).filter(Boolean))].sort((a,b)=>rank(a)-rank(b));
+  $('cls').innerHTML='<option value="">All</option>'+c.map(x=>`<option>${esc(x)}</option>`).join('')+(all.some(r=>!r.cls)?'<option value="-">Not chosen yet</option>':'');$('cls').value=was;if($('cls').selectedIndex<0)$('cls').value='';
+  $('days').innerHTML=Object.entries(SPAN).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===span}"><b>${all.filter(r=>inSpan(r,k)).length.toLocaleString('en-IN')}</b>${v[0]}</button>`).join('');
+}
+function picked(){
+  const q=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),c=$('cls').value,b=$('board').value,s=$('stay').value;
+  return all.filter(r=>inSpan(r,span)&&(!c||(c==='-'?!r.cls:r.cls===c))&&(!b||r.board===b)&&(!s||r.stay.startsWith(s))&&q.every(w=>[r.child,r.father,r.mobile,r.place].join(' ').toLowerCase().includes(w)));
+}
+const two=(a,b)=>(a?esc(a):'')+(b?`<small>${esc(b)}</small>`:'');
+function draw(){
+  const v=picked(),f=[span!=='all'&&SPAN[span][0],$('cls').value&&$('cls').selectedOptions[0].text,$('board').value,$('stay').value&&$('stay').selectedOptions[0].text,$('q').value.trim()&&`“${$('q').value.trim()}”`].filter(Boolean).join(', ');
+  $('rows').innerHTML=v.map((r,i)=>`<tr><td class="k">${i+1}</td><td class="when nw">${r.date?two(show(r.date,DAY),show(r.date,TIME)):''}</td><td><b class="child">${esc(r.child)}</b><small>Father: ${esc(r.father)}</small></td><td><a href="tel:+91${esc(r.mobile)}">${esc(r.mobile)}</a></td><td>${esc(r.place)}</td>`+
+    (r.cls?`<td>${two(r.cls,r.board+(r.medium?', '+r.medium+' Medium':''))}</td><td>${two(r.stay,[r.adm,r.other==='Yes'?'From another board':''].filter(Boolean).join(', '))}</td><td class="sp">${esc(r.sports)}</td><td class="num">${r.total===null?'':`<b>${rs(r.total)}</b>`}${r.month?`<small>+ ${rs(r.month)} a month</small>`:''}</td>`:'<td class="none">Not chosen yet</td><td></td><td class="sp"></td><td class="num"></td>')+`<td class="nw done">${r.slip?'<span aria-label="Print pressed">✓</span>':''}</td></tr>`).join('');
+  $('t').hidden=!v.length;$('xl').disabled=$('pr').disabled=!v.length;$('say').classList.remove('bad');
+  $('say').textContent=!all.length?'No parent has filled in the form yet.':!v.length?'Nothing matches this search.':`${v.length.toLocaleString('en-IN')} ${v.length===1?'entry':'entries'}${f?' ('+f+')':''}. Updated at ${show(Date.now(),TIME)}.`;
+  $('ptxt').textContent=`Fee list: ${v.length} ${v.length===1?'entry':'entries'}${f?' ('+f+')':''} | Printed on ${show(Date.now(),DAY)}`;
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;span=b.dataset.k;choices();draw();$('days').querySelector(`[data-k=${span}]`).focus()});
+for(const i of['q','cls','board','stay'])$(i).addEventListener('input',draw);
+$('pr').addEventListener('click',()=>print());
+
+/* ---- a real Excel file, made here in the browser: nothing is sent anywhere for it ---- */
+const T32=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xedb88320:n>>>1;return n>>>0}),crc=d=>{let c=~0;for(const x of d)c=T32[(c^x)&255]^c>>>8;return~c>>>0};
+function zip(files){
+  const te=new TextEncoder,out=[],dir=[];let at=0,size=0;const rec=(len,v)=>{const d=new DataView(new ArrayBuffer(len));let p=0;for(const[n,x]of v){n===4?d.setUint32(p,x,true):d.setUint16(p,x,true);p+=n}return new Uint8Array(d.buffer)};
+  for(const[name,text]of files){
+    const n=te.encode(name),d=te.encode(text),same=[[2,20],[2,2048],[2,0],[2,0],[2,33],[4,crc(d)],[4,d.length],[4,d.length],[2,n.length],[2,0]];
+    out.push(rec(30,[[4,0x04034b50],...same]),n,d);const h=rec(46,[[4,0x02014b50],[2,20],...same,[2,0],[2,0],[2,0],[4,0],[4,at]]);dir.push(h,n);size+=h.length+n.length;at+=30+n.length+d.length;
+  }
+  return new Blob([...out,...dir,rec(22,[[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,at],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function excel(v){
+  const x=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const C=[['No.',6,'n'],['Date',22,'d','date'],['Child',24,'t','child'],['Father',24,'t','father'],['Mobile',14,'t','mobile'],['From',24,'t','place'],['Class',18,'t','cls'],['Board',9,'t','board'],['Medium',11,'t','medium'],['Day scholar or hostel',22,'t','stay'],['Admission',22,'t','adm'],['From another board',20,'t','other'],['Sports',34,'t','sports'],['Total fee for the year',22,'m','total'],['Sports fee a month',19,'m','month'],['Print pressed',14,'t','slip'],['Last change',22,'d','changed']];
+  const L=i=>String.fromCharCode(65+i),end=L(C.length-1)+(v.length+1),txt=(ref,s,st)=>`<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${x(s)}</t></is></c>`;
+  const cell=(c,r,i,j)=>{const ref=L(j)+(i+2),y=c[2]==='n'?i+1:r[c[3]];return y===null||y===''||y===undefined?'':c[2]==='t'?txt(ref,y,4):`<c r="${ref}" s="${{n:0,d:2,m:3}[c[2]]}"><v>${c[2]==='d'?(y+IST)/864e5+25569:y}</v></c>`};
+  const top='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/',A='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const lakh=x('[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0');
+  return zip([
+    ['[Content_Types].xml',`${top}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${A}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${A}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${A}styles+xml"/></Types>`],
+    ['_rels/.rels',`${top}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`${top}<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Parents" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Parents!$A$1:$${L(C.length-1)}$${v.length+1}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">Parents!$1:$1</definedName></definedNames></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`${top}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`${top}<styleSheet xmlns="${M}"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd\\ mmm\\ yyyy\\,\\ h:mm\\ AM/PM"/><numFmt numFmtId="165" formatCode="${lakh}"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14399A"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`],
+    ['xl/worksheets/sheet1.xml',`${top}<worksheet xmlns="${M}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${end}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${C.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c[1]}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1">${C.map((c,i)=>txt(L(i)+1,c[0],1)).join('')}</row>${v.map((r,i)=>`<row r="${i+2}">${C.map((c,j)=>cell(c,r,i,j)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${end}"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`],
+  ]);
+}
+$('xl').addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(excel(picked()));a.href=u;a.download=`vc-school-fee-list_${new Date(Date.now()+IST).toISOString().slice(0,10)}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});
+
+if(!URL_){$('ask').hidden=true;$('err').textContent='The Google Sheet is not connected yet.';$('err').hidden=false}
+else if(token)load();else $('pass').focus();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token&&!$('desk').hidden)load(true)});
+}
+</script></body></html>
