@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VC School Agent</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14399a"><meta name="format-detection" content="telephone=no"><link rel="icon" href="img/icon-192.png"><script src="sheet.js"></script><script>window.COUNTER={token:"",user:"",name:""}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Cinzel:wght@700&family=Noto+Serif+Devanagari:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#14399a;--d:#0b2468;--m:#5b78c4;--g:#c49a3a;--pale:#f6dc96;--cream:#fbf3dd;--ink:#1e2433;--hair:#c9d2ea;--r:#b5121f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--d);color:var(--ink);font:17px/1.55 Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",Georgia,serif;overflow-x:clip}
+/* masthead: the printed Regent header */
+.mast{background:var(--b);color:#fff;border-bottom:4px solid var(--g)}
+.mast>div{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:0 16px}
+.flag{align-self:start;width:clamp(120px,33vw,190px);margin-bottom:-30px;background:var(--g);clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);padding:0 2px 2.5px;position:relative;z-index:1}
+.flag div{background:#fff;clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);padding:18px 7px 32px}.flag img{display:block;width:100%;height:auto}
+h1{font:700 clamp(24px,7vw,46px)/1.1 Cinzel,"Perpetua Titling MT",Cambria,serif;margin:0 0 6px;text-transform:uppercase}
+.txt{padding:18px 0}.txt p{margin:0;line-height:1.45}.txt .yr{color:var(--pale);font-weight:700;font-size:19px}
+.tel{color:inherit;white-space:nowrap;text-decoration:none;display:inline-block;padding:4px 0}
+/* picker */
+.pk{background:var(--d);color:#fff;padding:44px 0 48px}.col{max-width:680px;margin:auto;padding:0 16px}
+h2{font-size:clamp(28px,8vw,42px);line-height:1.25;margin:0 0 6px}
+fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:12px;font-size:20px;font-weight:700;color:var(--pale)}
+.cls,.g2,.g3{display:grid;gap:10px}.cls{grid-template-columns:repeat(20,1fr)}.cls label{grid-column:span 4}.cls .w5{grid-column:1/-1}.cls .st{grid-column:span 10}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.w2{grid-column:1/-1}
+label{position:relative;display:grid;cursor:pointer}label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span{display:grid}label>span{align-content:center;justify-items:center;text-align:center;min-height:56px;padding:7px 6px;background:var(--b);border:1.5px solid var(--m);border-radius:8px;line-height:1.25}
+label b{font-size:19px}label i{font-style:normal;font-size:15px;color:#d5def5}label i span{display:inline}
+.cls label:not(.w5):not(.st) b{font-size:24px;line-height:1.1}.st>span{grid-auto-flow:column;gap:10px;align-items:baseline;justify-content:center}.lg b{font-size:26px}
+@media(hover:hover){label:hover>span{border-color:var(--pale)}}
+input:checked+span{background:var(--pale);border-color:var(--pale);color:var(--d)}input:checked+span i{color:var(--d)}
+input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}input:disabled{cursor:not-allowed}input:disabled+span{background:none;border-style:dashed;color:#a9b8e2}input:disabled+span i{color:#a9b8e2}
+.wait{margin:24px 0 0;color:#d5def5}.why{margin:10px 0 0;color:#d5def5}
+/* fee cards */
+.card{margin-top:30px;background:#fff;color:var(--ink);border-radius:10px;overflow:hidden;border-top:5px solid var(--g);padding:20px 18px 20px;scroll-margin-top:14px}
+.who{margin:0;font-size:18px;font-weight:700;color:var(--b);line-height:1.4}.lab{margin:12px 0 0}
+.big{margin:0;font-size:clamp(46px,14vw,68px);line-height:1.05;font-weight:700;color:var(--b);font-variant-numeric:lining-nums}
+.split{display:grid;gap:4px;margin-top:16px}.split div{border-top:14px solid var(--b);padding-top:8px;line-height:1.3}.split div+div{border-color:var(--m)}.split div+div+div{border-color:var(--g)}
+.split b{display:block;font-size:19px;font-variant-numeric:lining-nums}.split span{font-size:15px}
+.move{margin:18px 0 0;padding:12px 14px;background:var(--cream);line-height:1.6;font-size:16px}
+.sum{padding:0}.sum .top{display:flex;align-items:center;gap:14px;background:var(--b);color:#fff;padding:12px 16px}.sum .top img{width:74px;height:auto;background:#fff;border-radius:6px;padding:5px;flex:none}
+.sum .top b{display:block;font:700 19px/1.2 Cinzel,Cambria,serif;text-transform:uppercase}.sum .top span{color:var(--pale)}
+.sum .body{padding:16px 18px 20px}dl{margin:12px 0 0}dl div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;border-top:1px solid var(--hair);padding:11px 0}dt{line-height:1.45}dd{margin:0;font-weight:700;font-size:19px;color:var(--b);white-space:nowrap;text-align:right;font-variant-numeric:lining-nums tabular-nums}
+dl .m{background:var(--cream);margin:0 -18px;padding:12px 18px}dl .m dt{font-weight:700}dl .m dd{font-size:23px}dl .i{border:0;padding:5px 0 5px 14px}dl .i dd{font-weight:400;font-size:17px;color:var(--ink)}dl .m+.i{padding-top:11px}dl .i+.i{border-top:1px dotted var(--hair)}dd small{display:block;font-weight:400;font-size:14px;color:var(--ink)}
+.sum .end{margin:14px 0 0;font-size:16px}.go{display:grid;place-items:center;min-height:52px;margin-top:16px;background:var(--b);color:#fff;border-radius:8px;font-weight:700;font-size:18px;text-decoration:none}
+.mon{margin:6px 0 0;font-size:20px;font-weight:700;color:#7d5c12}.mon span+span{font-weight:400;font-size:16px;color:var(--ink)}.sum h4{margin:22px 0 0}.sum .split{margin-top:12px}
+dl .x dt,dl .x dd{color:#5d6679;font-weight:400;font-size:17px}dl .tot{background:var(--b);margin:0 -18px;padding:14px 18px;border:0}dl .tot dt,dl .tot dd{color:#fff;font-weight:700}dl .tot dt{font-size:19px}dl .tot dd{font-size:26px;color:var(--pale)}
+.top0{margin:-4px 0 14px}.alert{margin:14px 0 0;padding:12px 14px;background:var(--r);border-radius:8px;line-height:1.6}
+dl .must{background:var(--r);margin:0 -18px;padding:12px 18px;border-top-color:#e58a96}dl .must dt,dl .must dd{color:#fff;font-weight:700}
+.bar{position:sticky;bottom:0;z-index:4;margin-top:28px;background:var(--b);border-top:3px solid var(--g);padding:9px 0;transition:opacity .2s,visibility .2s}.bar.off{opacity:0;visibility:hidden}.pk:has(.bar:not([hidden])){padding-bottom:0}
+.bar .col{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.bar p{margin:0;display:grid;line-height:1.25}.bar p span{font-size:15px;color:#d5def5}.bar b{font-size:27px;color:var(--pale);font-variant-numeric:lining-nums tabular-nums}.bar i{font-style:normal;font-size:16px}
+.bar button{min-height:46px;padding:0 16px;border:0;border-radius:8px;background:var(--pale);color:var(--d);font:700 17px Caladea,Cambria,"Noto Serif Devanagari",serif;cursor:pointer;flex:none}
+.bb{display:flex;gap:8px;flex:none}.bar .bp{width:52px;padding:0;display:grid;place-items:center}.bp svg{width:26px;height:26px}@media(max-width:400px){.bar b{font-size:24px}.bar button{padding:0 12px}}
+/* complete structure */
+.full{background:#fff;border-top:4px solid var(--g);padding-bottom:52px}.in{max-width:940px;margin:auto;padding:0 14px}
+.full>header{background:var(--cream);padding:30px 0 22px}.full h2{color:var(--b);margin:0}.full>header p{margin:4px 0 0}
+.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--hair);padding:9px 0}.tabs .in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs button{min-height:50px;border:2px solid var(--b);border-radius:8px;background:#fff;color:var(--b);font:700 20px Caladea,Cambria,serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--b);color:#fff}
+.btitle{margin:26px 0 0;font-size:clamp(21px,5.8vw,30px);line-height:1.25;font-weight:700;color:var(--b)}.btitle span{color:#94701f;white-space:nowrap}
+.board nav{display:flex;flex-wrap:wrap;gap:0 20px}.board nav a{display:flex;align-items:center;min-height:44px;color:var(--b);text-underline-offset:4px}
+h3{font-size:20px;line-height:1.35;color:var(--b);margin:34px 0 12px;padding:2px 0 6px 12px;border-left:6px solid var(--g);border-bottom:1px solid var(--hair)}.board nav+h3{margin-top:14px}h3 b{margin-right:4px}
+table{width:100%;border-collapse:collapse;border-bottom:2px solid var(--b);font-variant-numeric:lining-nums tabular-nums}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th,td{padding:10px 8px;text-align:center;line-height:1.3}
+thead th{background:var(--b);color:#fff;border-bottom:3px solid var(--g);font-weight:700}thead .g{border-bottom:1px solid var(--m);padding-bottom:6px}.s th{padding-top:6px;vertical-align:top}
+.s small{display:block;font-size:14px;font-weight:400}thead .t{background:var(--d);color:var(--pale)}
+.l,tbody th{text-align:left}tbody th,.n{color:var(--b);font-weight:700;text-align:left}
+tbody tr{border-top:1px solid var(--hair)}tbody tr:nth-child(even){background:#f3f6fd}tbody .t{background:var(--cream);color:var(--b);font-weight:700;white-space:nowrap}
+.fee td{white-space:nowrap}.f{color:var(--b);font-weight:700}
+.tw{position:relative}
+.ch tr.must>*,.ch tr.must.me>*{background:var(--r)!important;color:#fff;font-weight:700}.ch tr.must+tr.must{border-top-color:#e58a96}.mustnote{display:block;font-style:normal;font-size:15px;color:#ffe1a6}
+.fee tr.me,.fee tr.me>*,.ch tr.me>*,.sp td.me{background:var(--b)!important;color:#fff}.fee tr.me>*{font-weight:700;padding-top:13px;padding-bottom:13px}.fee tr.me .t,.ch tr.me .t,.sp td.me.c{color:var(--pale)}
+tr.tag td{background:var(--g);color:var(--d);font-weight:700;font-size:18px;padding:9px 8px;line-height:1.4;animation:glow 1.8s ease-in-out infinite}
+.sp td.me.n::before{content:"✓\00a0"}.spnote{margin:0 0 14px;font-weight:700;color:var(--b)}
+.ring{position:absolute;pointer-events:none;overflow:visible;z-index:2}.ring rect{fill:none;stroke-width:5;stroke-linecap:round}
+.track{stroke:var(--pale)}.c1,.c2{stroke-dasharray:16 84;animation:run 3.2s linear infinite}.c1{stroke:var(--b)}.c2{stroke:var(--g);animation-delay:-1.6s}.on .c1{stroke:#fff}
+@keyframes run{to{stroke-dashoffset:-100}}@keyframes glow{50%{background:var(--pale)}}
+.two{display:grid;gap:0 32px}
+aside{background:#f7f9fe;border:1px solid var(--hair);margin-top:26px;padding:16px 16px 14px}h4{margin:0 0 8px;color:var(--b);font-size:19px}
+aside ul,aside ol{margin:0;padding-left:22px}li{margin:7px 0;padding-left:3px;line-height:1.65}li::marker{color:#94701f;font-weight:700}
+.hint{margin:0 0 12px}.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}.pics button{padding:0;border:1px solid var(--hair);background:#fff;cursor:zoom-in}.pics img{display:block;width:100%;height:auto}
+.foot{background:var(--b);border-top:4px solid var(--g);color:#fff;padding:24px 0 30px}.foot p{margin:0 0 6px}.foot b{color:var(--pale);font-size:20px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#0b1430}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:8px 14px}dialog header button{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#fff;color:var(--b);font:700 17px Caladea,Cambria,"Noto Serif Devanagari",serif;cursor:pointer}
+.view{overflow:auto;display:grid;place-items:safe center}.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in}.view img.zoom{max-width:none;max-height:none;width:max(1100px,230vw);cursor:zoom-out}
+/* parent's details */
+.step{margin:14px 0 0;color:#d5def5}.fld{display:block;margin-top:16px;cursor:auto}.fld>b{display:block;font-size:18px;color:var(--pale);margin-bottom:6px}.fld input{position:static;opacity:1;width:100%;height:auto;min-height:54px;padding:8px 14px;border:2px solid var(--m);border-radius:8px;background:#fff;color:var(--ink);font:400 19px Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",serif;cursor:text}
+.fld input:focus-visible{outline:3px solid var(--pale);outline-offset:1px}.fld input[aria-invalid=true]{border-color:#ff8b95}.fld em{display:block;font-style:normal;color:#ffc2c8;margin-top:5px}
+.next{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:8px;background:var(--pale);color:var(--d);font:700 20px Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}
+.kid{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:12px 14px;border:1.5px solid var(--m);border-radius:8px}.kid p{margin:0;line-height:1.45;overflow-wrap:anywhere}.kid b{color:var(--pale);font-size:20px}.kid button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--pale);border-radius:8px;background:none;color:var(--pale);font:700 16px Caladea,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}
+.prt{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:8px;background:var(--pale);color:var(--d);font:700 18px Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}.prt svg{width:24px;height:24px;flex:none}
+.sum .prt{width:100%;min-height:52px}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}.locked .full,.locked .app,.locked .foot{display:none}.by{font-style:normal}.sum .top .by{margin-left:auto;text-align:right;font-size:14px;line-height:1.3;color:var(--pale)}.sum .top .by b{font:700 17px/1.25 Caladea,Cambria,"Noto Serif Devanagari",serif;color:#fff;text-transform:none;overflow-wrap:anywhere}#slip #qby{font-weight:700;color:var(--b);white-space:normal;width:0;min-width:100%;overflow-wrap:anywhere}#slip #qby:empty{display:none}#pr{position:fixed;right:14px;bottom:14px;z-index:6;min-height:54px;padding:0 18px;border:2px solid var(--d);box-shadow:0 4px 16px #0b246866;transition:bottom .2s}#pr.up{bottom:104px}@media(max-width:1199px){#pr.dup{visibility:hidden}}
+/* the quotation: one A4 page, readable without background colours too; 276 mm high, so nothing is cut when a printer is set to Letter paper */
+#quote{position:fixed;inset:0;z-index:20;overflow:auto;background:#5a6478}.qbar{position:sticky;top:0;left:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 10px;padding:8px 12px;background:var(--d);color:#fff}.qbar p{flex:1 1 200px;margin:0;line-height:1.4;font-size:16px}
+.qbar p.bad{color:#ffd9a0;font-weight:700}.qbar button{min-height:46px;padding:0 18px}.qbar #qclose{border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font:700 17px Caladea,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}
+#slip{position:relative;box-sizing:border-box;width:210mm;height:276mm;margin:8px auto;padding:11mm 13mm;background:#fff;color:#1e2433;font-size:14.5px;line-height:1.42;display:flex;flex-direction:column;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#slip>*{flex:none}#slip header{display:grid;grid-template-columns:30mm 1fr auto;gap:6mm;align-items:center;border-bottom:3px solid var(--g);padding-bottom:4mm}#slip header img{width:100%;height:auto;display:block}#slip h2{font:700 25px/1.15 Cinzel,Cambria,serif;color:var(--b);margin:0 0 4px;text-transform:uppercase}#slip header p{margin:0;font-size:13px}
+#slip .q{text-align:right}#slip .q b{display:block;font-size:20px;line-height:1.25;color:var(--b)}#slip .q p{white-space:nowrap}
+.kidn{margin-top:4mm}.kidn b{font-size:23px;line-height:1.3;color:var(--b);overflow-wrap:anywhere}.kidn span{display:block;font-size:13px}.kidn span span{display:inline}
+#slip .ds{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin:2mm 0 0}#slip .ds div{display:grid;grid-template-columns:32mm 1fr;gap:3mm;padding:3.5px 0;border:0;border-bottom:1px solid var(--hair);margin:0}#slip .ds dt{font-size:13px;line-height:1.5}#slip .ds dd{font-size:14.5px;text-align:left;white-space:normal;color:var(--ink);overflow-wrap:anywhere}#slip .ds .w{grid-column:1/-1}
+#slip table{margin-top:4.5mm;font-size:14.5px;border:1.5px solid var(--b)}#slip th,#slip td{padding:6px 9px;text-align:right;line-height:1.35;border:1px solid #9aa9d0}#slip thead th{background:#e9eefb;color:var(--b);border-bottom:2px solid var(--b)}#slip thead th{white-space:nowrap}#slip thead small{display:block;font-weight:400;font-size:12px}#slip tbody th,#slip thead th:first-child{text-align:left;color:var(--ink)}#slip tbody tr{background:none}#slip td{white-space:nowrap}#slip td:last-child{font-weight:700}
+#slip .rq th,#slip .rq td{color:var(--r)}#slip .rq em{font-style:normal;font-size:13px}#slip .tt th,#slip .tt td{border-top:2.5px solid var(--b);background:#fbf3dd;color:var(--b);font-size:20px;padding:8px 9px}
+#slip h3{font-size:15px;margin:4mm 0 1.5mm;padding:0;border:0;color:var(--b)}#slip .gm{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;margin:0}#slip .gm div{display:flex;justify-content:space-between;gap:3mm;padding:2px 0;margin:0;border:0;border-bottom:1px dotted #9aa9d0}#slip .gm dt{line-height:1.4}#slip .gm dd{font-size:14px}#slip .gt{margin:1.5mm 0 0}#slip .gt b{color:var(--b)}
+#slip ul{margin:0;padding-left:16px;font-size:12px}#slip li{margin:0;padding:0;line-height:1.5}
+#slip .rm{flex:1 1 0;min-height:24mm;max-height:62mm;margin-top:4mm;padding:2mm 3mm;border:1.5px solid var(--b);border-radius:4px}#slip .rm b{color:var(--b);font-size:15px}
+@media print{html,body{background:#fff!important}body.quoting{min-height:0}body.quoting>:not(#quote){display:none!important}body.quoting #quote{position:static;overflow:visible;background:none}.qbar{display:none!important}#slip{zoom:1!important;width:100%;margin:0}@supports (-webkit-touch-callout:none){#slip{height:auto;padding:0;overflow:visible}#slip .rm{flex:none;height:42mm}}}
+#slip.tight{padding-top:7mm;padding-bottom:7mm}#slip.tight th,#slip.tight td{padding-top:3.5px;padding-bottom:3.5px}#slip.tight .ds div{padding:1.5px 0}#slip.tight .gm{grid-template-columns:repeat(4,1fr);gap:0 4mm;font-size:13px}#slip.tight .gm dd{font-size:13px}#slip.tight ul{columns:2;column-gap:8mm;font-size:11px}#slip.tight li{break-inside:avoid;line-height:1.4}#slip.tight h3{margin:2.5mm 0 1mm}#slip.tight table,#slip.tight .rm{margin-top:3mm}#slip.tight header{padding-bottom:2mm}#slip.tight .kidn{margin-top:2mm}#slip.tight .q p{line-height:1.2;font-size:12.5px}#slip.tight .rm{min-height:21mm}
+/* QR codes at the very end */
+.app{background:var(--cream);border-top:4px solid var(--g);padding:32px 0 34px}.app h2{color:var(--b);font-size:clamp(24px,6.5vw,34px)}.apps{display:grid;gap:0 32px}.app h3{margin:22px 0 10px}.app ol{margin:0;padding-left:24px}.app .next{background:var(--b);color:#fff;margin:4px 0 14px}@media(min-width:760px){.apps{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+.qrs{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;margin:0 0 24px}.qrs a{display:block;background:#fff;color:var(--ink);border-radius:10px;text-align:center;text-decoration:none;padding:6px 8px 14px;line-height:1.35}.qrs svg{display:block;width:100%;height:auto}.qrs b{display:block;color:var(--b);font-size:18px}.qrs span{display:block;font-size:15px;overflow-wrap:anywhere}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}table{font-size:18px}th,td{padding:11px 14px}.sport{grid-template-columns:repeat(3,1fr)}.card{padding:26px 28px}.sum{padding:0}.sum .body{padding:20px 28px 26px}dl .m,dl .tot,dl .must{margin:0 -28px;padding:13px 28px}}
+@media(min-width:1000px){.hero{display:grid;grid-template-columns:minmax(330px,36%) 1fr}.mast{border-bottom:0;border-right:4px solid var(--g)}.mast>div{position:sticky;top:0;display:block;padding:0 40px 40px}.flag{width:min(270px,80%);margin:0}.txt{padding:28px 0 0}h1{font-size:44px;margin-bottom:14px}.txt p{margin-top:8px}.pk{padding:52px 0 64px}.col{padding:0 32px}}
+@media(max-width:520px){.split b{font-size:17px}.fee,.sp{font-size:15px}.fee th,.fee td{padding:11px 3px}.fee tbody th,.fee .l{padding-left:7px}.sp th,.sp td{padding:11px 4px}.sp .n,.sp .l{padding-left:7px}.s small{font-size:13px}}
+@media(max-width:350px){.fee,.sp{font-size:13.5px}label b{font-size:17px}.split b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media(prefers-reduced-motion:reduce){.c1,.c2,tr.tag td{animation:none}}
+/* the counter page: login, the bar at the top and the person's own list */
+.counter .mast{display:none}.counter .hero{display:block}.counter .pk{padding-top:30px}.counter #cdoor{display:none}.counter.cdoor>:not(#cdoor),.counter.clist>:is(.hero,.full,.foot,#pr),.counter:not(.clist)>#clistbox{display:none!important}
+.counter.cdoor #cdoor{min-height:100vh;display:grid;place-items:center;background:var(--d);padding:20px}#clogin{width:min(420px,100%);background:#fff;border-top:5px solid var(--g);border-radius:10px;padding:26px 26px 30px}#clogin img{display:block;width:150px;height:auto;margin:0 auto 12px}#clogin h2{font:700 25px/1.2 Cinzel,Cambria,serif;color:var(--b);text-align:center;text-transform:uppercase;margin:0}
+#clogin label,#clistbox label{display:block;margin:18px 0 6px;font-weight:700;color:var(--b);cursor:auto}#clogin input,#cq{position:static;opacity:1;width:100%;height:auto;min-height:52px;padding:0 14px;border:2px solid var(--m);border-radius:8px;background:#fff;color:var(--ink);font:400 19px Caladea,Cambria,"Noto Serif Devanagari",serif}#clogin input:focus-visible,#cq:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+#clogin .pw{display:flex;gap:8px}#clogin .pw button{flex:none;border:0;background:none;padding:0 8px;color:var(--b);font:700 17px Caladea,Cambria,serif;cursor:pointer}#clogin .cin{width:100%;min-height:54px;border:0;border-radius:8px;background:var(--b);color:#fff;cursor:pointer;margin-top:22px;font:700 19px Caladea,Cambria,serif}#clogin .cin:disabled{background:var(--m)}#cerr{margin:14px 0 0;color:var(--r);font-weight:700}
+#cbar{position:sticky;top:0;z-index:6;background:var(--b);color:#fff;border-bottom:4px solid var(--g)}#cbar>div{max-width:1100px;margin:auto;padding:9px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}#cbar img{width:58px;height:auto;background:#fff;border-radius:6px;padding:4px}#cbar p{margin:0;line-height:1.25}#cbar p span{display:block;font-size:15px;color:var(--pale)}#cbar p b{font-size:20px;overflow-wrap:anywhere}
+#csave{margin-left:auto!important;font-size:16px;color:#d5def5}#csave.bad{color:#ffd9a0;font-weight:700}#cbar nav{display:flex;gap:8px}#cbar button{min-height:46px;padding:0 14px;border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font:700 17px/1.2 Caladea,Cambria,serif;cursor:pointer}#cbar button[aria-pressed=true]{background:var(--pale);border-color:var(--pale);color:var(--d)}
+.counter{--top:78px}.counter .tabs{top:var(--top)}.counter .kid{position:relative}.kid .by{color:var(--pale);font-weight:700}
+#clistbox{background:#fff;min-height:100vh;padding:20px 0 50px}#cday{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--hair)}#cday button{border:0;border-bottom:4px solid transparent;background:none;color:var(--ink);padding:10px 14px;text-align:left;font:400 17px/1.25 Caladea,Cambria,serif;cursor:pointer}#cday b{display:block;font-size:32px;color:var(--b)}#cday button[aria-pressed=true]{background:var(--cream);border-bottom-color:var(--g)}#csay{color:#5d6679}
+#crows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}#crows li{margin:0;padding:12px 14px;border:1px solid var(--hair);border-top:4px solid var(--b);border-radius:8px;line-height:1.45}#crows p{margin:0}#crows h3{margin:6px 0 0;padding:0;border:0;font-size:20px;overflow-wrap:anywhere}#crows .cw{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#5d6679}#crows .by{background:var(--b);color:#fff;border-radius:5px;padding:1px 9px;overflow-wrap:anywhere}#crows a{color:var(--b)}#crows .ct{font-size:21px;font-weight:700;color:var(--b);margin-top:4px}
+@media(max-width:760px){.counter{--top:0px}#cbar{position:static}#cbar>div{gap:8px 12px}#cbar nav{flex:1 1 100%}#cbar button{flex:1 1 auto;padding:4px 8px;font-size:16px}}
+@media print{#cbar,#clistbox{display:none!important}}
+
+</style></head><body class="locked counter cdoor">
+<div id="cdoor"><form id="clogin"><img src="img/logo.webp" width="520" height="428" alt="Virat Children Academy crest"><h2>Agent Login</h2><div id="cask"><label for="cuser">Username</label><input id="cuser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+<label for="cpass">Password</label><div class="pw"><input id="cpass" type="password" autocomplete="current-password" maxlength="200" required><button type="button" id="ceye" aria-pressed="false">Show</button></div><button type="submit" class="cin" id="center">Log in</button></div><p id="cerr" role="alert" hidden></p></form></div>
+<header id="cbar"><div><img src="img/logo.webp" width="520" height="428" alt=""><p><span>Agent</span><b id="cname"></b></p><p id="csave" role="status"></p><nav><button type="button" id="cnew" aria-pressed="true">New registration</button><button type="button" id="cmine" aria-pressed="false">My registrations</button><button type="button" id="cout">Log out</button></nav></div></header>
+<section id="clistbox"><div class="in"><div id="cday" role="group" aria-label="Which days"></div><label for="cq">Search by name, mobile or place</label><input type="search" id="cq" autocomplete="off"><p id="csay" role="status"></p><ul id="crows"></ul></div></section>
+<div class="hero"><header class="mast"><div><div class="flag"><div><img src="img/logo.webp" width="520" height="428" alt="Virat Children Academy crest"></div></div>
+<div class="txt"><h1>Virat Children Academy</h1><p class="yr">Annual Fee Structure 2027-28</p><p>Classes Nursery to XII (Science &amp; Arts)</p><p>Mobile: <a class="tel" href="tel:+919571133669">95711-33669</a>, <a class="tel" href="tel:+919571733669">95717-33669</a></p></div></div></header>
+<section class="pk" id="fees"><div class="col">
+<h2>New registration</h2>
+<form id="info" novalidate><p class="step">Please fill in the family’s details first. Then choose the class and board.</p>
+<label class="fld" for="child"><b>Child’s name</b><input id="child" name="child" type="text" maxlength="60" autocomplete="off" aria-describedby="e-child"><em id="e-child" hidden></em></label><label class="fld" for="father"><b>Father’s name</b><input id="father" name="father" type="text" maxlength="60" autocomplete="off" aria-describedby="e-father"><em id="e-father" hidden></em></label><label class="fld" for="mobile"><b>Mobile number</b><input id="mobile" name="mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="e-mobile"><em id="e-mobile" hidden></em></label><label class="fld" for="place"><b>Where are you from? (village or city)</b><input id="place" name="place" type="text" maxlength="80" autocomplete="off" aria-describedby="e-place"><em id="e-place" hidden></em></label>
+<button type="submit" class="next">Continue</button><p class="why" id="why">These details are only printed on your slip. They are not sent anywhere.</p></form>
+<div class="kid" id="kid" hidden><p id="kidt"></p><button type="button" id="edit">Edit</button></div>
+<div id="steps" hidden>
+<fieldset><legend>Choose a class</legend><div class="cls"><label class="w5"><input type="radio" name="cls" id="cls-nursery" value="nursery"><span><b>Nursery to K.G.</b></span></label><label class=""><input type="radio" name="cls" id="cls-1" value="1"><span><b>1</b><i>I</i></span></label><label class=""><input type="radio" name="cls" id="cls-2" value="2"><span><b>2</b><i>II</i></span></label><label class=""><input type="radio" name="cls" id="cls-3" value="3"><span><b>3</b><i>III</i></span></label><label class=""><input type="radio" name="cls" id="cls-4" value="4"><span><b>4</b><i>IV</i></span></label><label class=""><input type="radio" name="cls" id="cls-5" value="5"><span><b>5</b><i>V</i></span></label><label class=""><input type="radio" name="cls" id="cls-6" value="6"><span><b>6</b><i>VI</i></span></label><label class=""><input type="radio" name="cls" id="cls-7" value="7"><span><b>7</b><i>VII</i></span></label><label class=""><input type="radio" name="cls" id="cls-8" value="8"><span><b>8</b><i>VIII</i></span></label><label class=""><input type="radio" name="cls" id="cls-9" value="9"><span><b>9</b><i>IX</i></span></label><label class=""><input type="radio" name="cls" id="cls-10" value="10"><span><b>10</b><i>X</i></span></label><label class="st"><input type="radio" name="cls" id="cls-11arts" value="11arts"><span><b>11 Arts</b><i>XI</i></span></label><label class="st"><input type="radio" name="cls" id="cls-11science" value="11science"><span><b>11 Science</b><i>XI</i></span></label><label class="st"><input type="radio" name="cls" id="cls-12arts" value="12arts"><span><b>12 Arts</b><i>XII</i></span></label><label class="st"><input type="radio" name="cls" id="cls-12science" value="12science"><span><b>12 Science</b><i>XII</i></span></label></div></fieldset>
+<fieldset><legend>Choose a board</legend><div class="g2 lg"><label class=""><input type="radio" name="board" id="board-cbse" value="cbse"><span><b>CBSE</b></span></label><label class=""><input type="radio" name="board" id="board-rbse" value="rbse"><span><b>RBSE</b></span></label></div></fieldset>
+<fieldset id="med" hidden><legend>Choose a medium</legend><div class="g2"><label class=""><input type="radio" name="medium" id="medium-en" value="en"><span><b>English Medium</b></span></label><label class=""><input type="radio" name="medium" id="medium-hi" value="hi"><span><b>Hindi Medium</b></span></label></div></fieldset>
+<p class="wait" id="wait" role="status"></p>
+<div id="res" hidden>
+<div class="card" id="fee"></div>
+<fieldset><legend>Day scholar or hostel</legend><div class="g3"><label class=""><input type="radio" name="stay" id="stay-day" value="day"><span><b>Day Scholar</b><i>No hostel</i></span></label><label class=""><input type="radio" name="stay" id="stay-five" value="five"><span><b>Hostel</b><i>Five Seater</i><i id="p-five"></i></span></label><label class=""><input type="radio" name="stay" id="stay-four" value="four"><span><b>Hostel</b><i>Four Seater</i><i id="p-four"></i></span></label></div><p class="why" id="nohostel" hidden>The fee structure does not list a hostel fee for Nursery to K.G.</p><p class="alert" id="must" hidden></p></fieldset>
+<fieldset id="admf"><legend>Admission</legend><div class="g2"><label class=""><input type="radio" name="adm" id="adm-new" value="new"><span><b>New admission</b><i id="p-new"></i></span></label><label class=""><input type="radio" name="adm" id="adm-old" value="old"><span><b>Already studying here</b><i>No registration fee</i></span></label></div></fieldset>
+<fieldset id="othf" hidden><legend>Has your child passed from another board?</legend><div class="g2"><label class=""><input type="radio" name="other" id="other-yes" value="yes"><span><b>Yes</b><i id="p-yes"></i></span></label><label class=""><input type="radio" name="other" id="other-no" value="no"><span><b>No</b></span></label></div></fieldset>
+<fieldset id="sports"><legend>Choose sports</legend><p class="why top0" id="act"></p><div class="g2 sport"><label class="w2"><input type="checkbox" name="sport" id="sport-none" value="none"><span><b>No sports</b></span></label><label class=""><input type="checkbox" name="sport" id="sport-0" value="0"><span><b>Shooting</b><i>₹ 3,000/- <span>a month</span></i></span></label><label class=""><input type="checkbox" name="sport" id="sport-1" value="1"><span><b>Cricket</b><i>₹ 3,000/- <span>a month</span></i></span></label><label class=""><input type="checkbox" name="sport" id="sport-2" value="2"><span><b>Table Tennis</b><i>₹ 1,000/- <span>a month</span></i></span></label><label class=""><input type="checkbox" name="sport" id="sport-3" value="3"><span><b>Skating</b><i>₹ 1,000/- <span>a month</span></i></span></label><label class=""><input type="checkbox" name="sport" id="sport-4" value="4"><span><b>Boxing</b><i>₹ 1,000/- <span>a month</span></i></span></label><label class=""><input type="checkbox" name="sport" id="sport-5" value="5"><span><b>Kabaddi</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-6" value="6"><span><b>Kho-Kho</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-7" value="7"><span><b>Badminton</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-8" value="8"><span><b>Yoga</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-9" value="9"><span><b>Gymnastics</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-10" value="10"><span><b>Physical Training</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-11" value="11"><span><b>Volleyball</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-12" value="12"><span><b>Chess</b><i>Free</i></span></label><label class=""><input type="checkbox" name="sport" id="sport-13" value="13"><span><b>Athletics (100 m / 400 m)</b><i>Free</i></span></label></div></fieldset>
+<p class="wait" id="wait2" role="status">Choose a sport and the full total will show here. If your child will not take any, choose “No sports”.</p>
+<div class="card sum" id="sum" hidden></div>
+</div></div></div>
+<div class="bar" id="bar" hidden><div class="col"><p role="status"><span>Total fee for the year</span><b data-total></b><i id="barm"></i></p><div class="bb"><button type="button">See details</button><button type="button" class="bp" data-slip aria-label="Print slip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg></button></div></div></div></section></div>
+<main class="full" id="full"><header><div class="in"><h2>Full Fee Structure</h2><p>School fee, hostel, sports and all the notes.</p></div></header>
+<div class="tabs"><div class="in" role="group" aria-label="Board"><button type="button" data-b="cbse" aria-pressed="true">CBSE</button><button type="button" data-b="rbse" aria-pressed="false">RBSE</button></div></div>
+<div class="in">
+<section class="board" id="cbse"><p class="btitle">Annual Fee Structure 2027-28 <span>| CBSE</span></p><nav aria-label="CBSE sections"><a href="#cbse-fee">School Fee</a><a href="#cbse-day">Day Scholar</a><a href="#cbse-hosteller">Hosteller</a><a href="#cbse-hostel">Hostel Charges</a><a href="#cbse-sports">Sports</a><a href="#cbse-pages">A4 Pages</a></nav><h3 id="cbse-fee">Annual School Fee (CBSE)</h3><div class="tw"><table class="fee"><caption>School fee</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">Nursery to K.G.</th><td>20,000/-</td><td>10,000/-</td><td>10,000/-</td><td class="t">40,000/-</td></tr>
+<tr><th scope="row">I – II</th><td>23,000/-</td><td>11,500/-</td><td>11,500/-</td><td class="t">46,000/-</td></tr>
+<tr><th scope="row">III – V</th><td>24,000/-</td><td>12,000/-</td><td>12,000/-</td><td class="t">48,000/-</td></tr>
+<tr><th scope="row">VI – VII</th><td>27,500/-</td><td>13,750/-</td><td>13,750/-</td><td class="t">55,000/-</td></tr>
+<tr><th scope="row">VIII</th><td>29,000/-</td><td>14,500/-</td><td>14,500/-</td><td class="t">58,000/-</td></tr>
+<tr><th scope="row">IX</th><td>37,500/-</td><td>18,750/-</td><td>18,750/-</td><td class="t">75,000/-</td></tr>
+<tr><th scope="row">X</th><td>37,500/-</td><td>18,750/-</td><td>18,750/-</td><td class="t">75,000/-</td></tr>
+<tr><th scope="row">XI (Arts)</th><td>40,000/-</td><td>20,000/-</td><td>20,000/-</td><td class="t">80,000/-</td></tr>
+<tr><th scope="row">XI (Science)</th><td>40,000/-</td><td>20,000/-</td><td>20,000/-</td><td class="t">80,000/-</td></tr>
+<tr><th scope="row">XII (Arts)</th><td>42,500/-</td><td>21,250/-</td><td>21,250/-</td><td class="t">85,000/-</td></tr>
+<tr><th scope="row">XII (Science)</th><td>42,500/-</td><td>21,250/-</td><td>21,250/-</td><td class="t">85,000/-</td></tr>
+</tbody></table></div><div class="two"><div><h3 id="cbse-day"><b>1.</b> Day Scholar</h3><div class="tw"><table class="ch"><thead><tr><th scope="col" class="l">Particulars</th><th scope="col" class="t">Amount</th></tr></thead><tbody><tr><td class="l">Registration Fee (new admission only)</td><td class="t">₹ 5,000/-</td></tr>
+<tr><td class="l">Sports Activity</td><td class="t">₹ 10,000/-</td></tr>
+</tbody></table></div></div><div><h3 id="cbse-hosteller"><b>2.</b> Hosteller</h3><div class="tw"><table class="ch"><thead><tr><th scope="col" class="l">Particulars</th><th scope="col" class="t">Amount</th></tr></thead><tbody><tr class="must"><td class="l">Registration Fee (bed, mattress, almirah, bedsheet and laundry, for use only)<em class="mustnote">Compulsory</em></td><td class="t">₹ 15,000/-</td></tr>
+<tr class="must"><td class="l">Sports Activity<em class="mustnote">Compulsory</em></td><td class="t">₹ 15,000/-</td></tr>
+</tbody></table></div></div></div><aside><h4>Important Notes</h4><ul><li>Parents will buy books and stationery themselves.</li><li>If admission is withdrawn within 20 days of taking it, the registration fee will not be refunded.</li><li>One month’s hostel fee will be deducted; after 20 days, the first installment will apply.</li></ul></aside><h3 id="cbse-hostel"><b>3A.</b> Annual Hostel Charges (Air-cooled Hostel – Five Seater)</h3><div class="tw"><table class="fee"><caption>Hostel charges</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total Annual Fee</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">I – V (Five Seater)</th><td>65,000/-</td><td>32,500/-</td><td>32,500/-</td><td class="t">1,30,000/-</td></tr>
+<tr><th scope="row">VI – VIII (Five Seater)</th><td>70,000/-</td><td>35,000/-</td><td>35,000/-</td><td class="t">1,40,000/-</td></tr>
+<tr><th scope="row">IX – XII (Five Seater)</th><td>75,000/-</td><td>37,500/-</td><td>37,500/-</td><td class="t">1,50,000/-</td></tr>
+</tbody></table></div><h3 id="cbse-hostel-four"><b>3B.</b> Annual Hostel Charges (Air-cooled Hostel – Four Seater)</h3><div class="tw"><table class="fee"><caption>Hostel charges</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total Annual Fee</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">I – V (Four Seater)</th><td>72,500/-</td><td>36,250/-</td><td>36,250/-</td><td class="t">1,45,000/-</td></tr>
+<tr><th scope="row">VI – VIII (Four Seater)</th><td>77,500/-</td><td>38,750/-</td><td>38,750/-</td><td class="t">1,55,000/-</td></tr>
+<tr><th scope="row">IX – XII (Four Seater)</th><td>82,500/-</td><td>41,250/-</td><td>41,250/-</td><td class="t">1,65,000/-</td></tr>
+</tbody></table></div><h3 id="cbse-sports"><b>4.</b> Sports Academy / Games Fee Structure</h3><p class="spnote" hidden>The sports you chose are circled.</p><div class="tw"><table class="sp"><thead><tr><th scope="col" class="l">Game Name</th><th scope="col" class="c">Monthly Fee</th><th scope="col" class="l">Game Name</th><th scope="col" class="c">Monthly Fee</th></tr></thead><tbody><tr><td class="n">Shooting</td><td class="c">3,000/-</td><td class="n">Badminton</td><td class="c f">Free</td></tr>
+<tr><td class="n">Cricket</td><td class="c">3,000/-</td><td class="n">Yoga</td><td class="c f">Free</td></tr>
+<tr><td class="n">Table Tennis</td><td class="c">1,000/-</td><td class="n">Gymnastics</td><td class="c f">Free</td></tr>
+<tr><td class="n">Skating</td><td class="c">1,000/-</td><td class="n">Physical Training</td><td class="c f">Free</td></tr>
+<tr><td class="n">Boxing</td><td class="c">1,000/-</td><td class="n">Volleyball</td><td class="c f">Free</td></tr>
+<tr><td class="n">Kabaddi</td><td class="c f">Free</td><td class="n">Chess</td><td class="c f">Free</td></tr>
+<tr><td class="n">Kho-Kho</td><td class="c f">Free</td><td class="n">Athletics (100 m / 400 m)</td><td class="c f">Free</td></tr>
+</tbody></table></div><aside><h4>Important Notes</h4><ol><li>The student or parent will buy the personal kit, uniform and equipment needed for sports training.</li><li>Once paid, the Sports Fee will not be refunded in any situation.</li><li>Discipline and being on time are compulsory during sports training.</li><li>For state and national level competitions, travel and registration costs must be paid separately.</li></ol></aside><h3 id="cbse-pages">A4 Pages</h3><p class="hint">Tap a page to see it bigger.</p><div class="pics"><button type="button" aria-label="CBSE page 1, enlarge"><img loading="lazy" width="800" height="1131" src="img/cbse-1-s.jpg" alt="CBSE fee structure, page 1 of 2"></button><button type="button" aria-label="CBSE page 2, enlarge"><img loading="lazy" width="800" height="1131" src="img/cbse-2-s.jpg" alt="CBSE fee structure, page 2 of 2"></button></div></section>
+<section class="board" id="rbse" hidden><p class="btitle">Annual Fee Structure 2027-28 <span>| RBSE</span></p><nav aria-label="RBSE sections"><a href="#rbse-fee">School Fee</a><a href="#rbse-day">Day Scholar</a><a href="#rbse-hosteller">Hosteller</a><a href="#rbse-hostel">Hostel Charges</a><a href="#rbse-sports">Sports</a><a href="#rbse-pages">A4 Pages</a></nav><h3 id="rbse-fee">Annual School Fee (RBSE) – English Medium</h3><div class="tw"><table class="fee"><caption>School fee</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">Nursery to K.G.</th><td>20,000/-</td><td>10,000/-</td><td>10,000/-</td><td class="t">40,000/-</td></tr>
+<tr><th scope="row">I – II</th><td>21,000/-</td><td>10,500/-</td><td>10,500/-</td><td class="t">42,000/-</td></tr>
+<tr><th scope="row">III – V</th><td>22,500/-</td><td>11,250/-</td><td>11,250/-</td><td class="t">45,000/-</td></tr>
+<tr><th scope="row">VI – VII</th><td>25,000/-</td><td>12,500/-</td><td>12,500/-</td><td class="t">50,000/-</td></tr>
+<tr><th scope="row">VIII</th><td>26,500/-</td><td>13,250/-</td><td>13,250/-</td><td class="t">53,000/-</td></tr>
+<tr><th scope="row">IX</th><td>32,500/-</td><td>16,250/-</td><td>16,250/-</td><td class="t">65,000/-</td></tr>
+<tr><th scope="row">X</th><td>32,500/-</td><td>16,250/-</td><td>16,250/-</td><td class="t">65,000/-</td></tr>
+<tr><th scope="row">XI (Arts)</th><td>32,500/-</td><td>16,250/-</td><td>16,250/-</td><td class="t">65,000/-</td></tr>
+<tr><th scope="row">XI (Science)</th><td>35,000/-</td><td>17,500/-</td><td>17,500/-</td><td class="t">70,000/-</td></tr>
+<tr><th scope="row">XII (Arts)</th><td>35,000/-</td><td>17,500/-</td><td>17,500/-</td><td class="t">70,000/-</td></tr>
+<tr><th scope="row">XII (Science)</th><td>37,500/-</td><td>18,750/-</td><td>18,750/-</td><td class="t">75,000/-</td></tr>
+</tbody></table></div><h3 id="rbse-fee-hindi">Annual School Fee (RBSE) – Hindi Medium</h3><div class="tw"><table class="fee"><caption>School fee</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">Nursery to K.G.</th><td>20,000/-</td><td>10,000/-</td><td>10,000/-</td><td class="t">40,000/-</td></tr>
+<tr><th scope="row">I – II</th><td>21,000/-</td><td>10,500/-</td><td>10,500/-</td><td class="t">42,000/-</td></tr>
+<tr><th scope="row">III – V</th><td>22,500/-</td><td>11,250/-</td><td>11,250/-</td><td class="t">45,000/-</td></tr>
+<tr><th scope="row">VI – VII</th><td>25,000/-</td><td>12,500/-</td><td>12,500/-</td><td class="t">50,000/-</td></tr>
+<tr><th scope="row">VIII</th><td>26,500/-</td><td>13,250/-</td><td>13,250/-</td><td class="t">53,000/-</td></tr>
+<tr><th scope="row">IX</th><td>30,000/-</td><td>15,000/-</td><td>15,000/-</td><td class="t">60,000/-</td></tr>
+<tr><th scope="row">X</th><td>30,000/-</td><td>15,000/-</td><td>15,000/-</td><td class="t">60,000/-</td></tr>
+<tr><th scope="row">XI (Arts)</th><td>30,000/-</td><td>15,000/-</td><td>15,000/-</td><td class="t">60,000/-</td></tr>
+<tr><th scope="row">XI (Science)</th><td>32,500/-</td><td>16,250/-</td><td>16,250/-</td><td class="t">65,000/-</td></tr>
+<tr><th scope="row">XII (Arts)</th><td>32,500/-</td><td>16,250/-</td><td>16,250/-</td><td class="t">65,000/-</td></tr>
+<tr><th scope="row">XII (Science)</th><td>35,000/-</td><td>17,500/-</td><td>17,500/-</td><td class="t">70,000/-</td></tr>
+</tbody></table></div><div class="two"><div><h3 id="rbse-day"><b>1.</b> Day Scholar</h3><div class="tw"><table class="ch"><thead><tr><th scope="col" class="l">Particulars</th><th scope="col" class="t">Amount</th></tr></thead><tbody><tr><td class="l">Registration Fee (new admission only)</td><td class="t">₹ 5,000/-</td></tr>
+<tr><td class="l">Sports Activity</td><td class="t">₹ 10,000/-</td></tr>
+</tbody></table></div></div><div><h3 id="rbse-hosteller"><b>2.</b> Hosteller</h3><div class="tw"><table class="ch"><thead><tr><th scope="col" class="l">Particulars</th><th scope="col" class="t">Amount</th></tr></thead><tbody><tr class="must"><td class="l">Registration Fee (bed, mattress, almirah, bedsheet and laundry, for use only)<em class="mustnote">Compulsory</em></td><td class="t">₹ 15,000/-</td></tr>
+<tr class="must"><td class="l">Sports Activity<em class="mustnote">Compulsory</em></td><td class="t">₹ 15,000/-</td></tr>
+</tbody></table></div></div></div><h3 id="rbse-hostel"><b>3A.</b> Annual Hostel Charges (Air-cooled Hostel – Five Seater)</h3><div class="tw"><table class="fee"><caption>Hostel charges</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total Annual Fee</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">I – V (Five Seater)</th><td>65,000/-</td><td>32,500/-</td><td>32,500/-</td><td class="t">1,30,000/-</td></tr>
+<tr><th scope="row">VI – VIII (Five Seater)</th><td>70,000/-</td><td>35,000/-</td><td>35,000/-</td><td class="t">1,40,000/-</td></tr>
+<tr><th scope="row">IX – XII (Five Seater)</th><td>75,000/-</td><td>37,500/-</td><td>37,500/-</td><td class="t">1,50,000/-</td></tr>
+</tbody></table></div><h3 id="rbse-hostel-four"><b>3B.</b> Annual Hostel Charges (Air-cooled Hostel – Four Seater)</h3><div class="tw"><table class="fee"><caption>Hostel charges</caption><thead><tr><th scope="col" rowspan="2" class="l">Class</th><th scope="colgroup" colspan="3" class="g">Installment</th><th scope="col" rowspan="2" class="t">Total Annual Fee</th></tr><tr class="s"><th scope="col">I<small>Admission Time</small></th><th scope="col">II<small>July</small></th><th scope="col">III<small>October</small></th></tr></thead><tbody>
+<tr><th scope="row">I – V (Four Seater)</th><td>72,500/-</td><td>36,250/-</td><td>36,250/-</td><td class="t">1,45,000/-</td></tr>
+<tr><th scope="row">VI – VIII (Four Seater)</th><td>77,500/-</td><td>38,750/-</td><td>38,750/-</td><td class="t">1,55,000/-</td></tr>
+<tr><th scope="row">IX – XII (Four Seater)</th><td>82,500/-</td><td>41,250/-</td><td>41,250/-</td><td class="t">1,65,000/-</td></tr>
+</tbody></table></div><aside><h4>Important Notes</h4><ul><li>If a student joins Class IX or XI (RBSE) after passing from another board, a board change fee of ₹ 2,000/- will be charged.</li><li>Parents will buy books and stationery themselves.</li><li>If admission is withdrawn within 20 days of taking it, the registration fee will not be refunded.</li><li>One month’s hostel fee will be deducted; after 20 days, the first installment will apply.</li></ul></aside><h3 id="rbse-sports"><b>4.</b> Sports Academy / Games Fee Structure</h3><p class="spnote" hidden>The sports you chose are circled.</p><div class="tw"><table class="sp"><thead><tr><th scope="col" class="l">Game Name</th><th scope="col" class="c">Monthly Fee</th><th scope="col" class="l">Game Name</th><th scope="col" class="c">Monthly Fee</th></tr></thead><tbody><tr><td class="n">Shooting</td><td class="c">3,000/-</td><td class="n">Badminton</td><td class="c f">Free</td></tr>
+<tr><td class="n">Cricket</td><td class="c">3,000/-</td><td class="n">Yoga</td><td class="c f">Free</td></tr>
+<tr><td class="n">Table Tennis</td><td class="c">1,000/-</td><td class="n">Gymnastics</td><td class="c f">Free</td></tr>
+<tr><td class="n">Skating</td><td class="c">1,000/-</td><td class="n">Physical Training</td><td class="c f">Free</td></tr>
+<tr><td class="n">Boxing</td><td class="c">1,000/-</td><td class="n">Volleyball</td><td class="c f">Free</td></tr>
+<tr><td class="n">Kabaddi</td><td class="c f">Free</td><td class="n">Chess</td><td class="c f">Free</td></tr>
+<tr><td class="n">Kho-Kho</td><td class="c f">Free</td><td class="n">Athletics (100 m / 400 m)</td><td class="c f">Free</td></tr>
+</tbody></table></div><aside><h4>Important Notes</h4><ol><li>The student or parent will buy the personal kit, uniform and equipment needed for sports training.</li><li>Once paid, the Sports Fee will not be refunded in any situation.</li><li>Discipline and being on time are compulsory during sports training.</li><li>For state and national level competitions, travel and registration costs must be paid separately.</li></ol></aside><h3 id="rbse-pages">A4 Pages</h3><p class="hint">Tap a page to see it bigger.</p><div class="pics"><button type="button" aria-label="RBSE page 1, enlarge"><img loading="lazy" width="800" height="1131" src="img/rbse-1-s.jpg" alt="RBSE fee structure, page 1 of 2"></button><button type="button" aria-label="RBSE page 2, enlarge"><img loading="lazy" width="800" height="1131" src="img/rbse-2-s.jpg" alt="RBSE fee structure, page 2 of 2"></button></div></section>
+</div></main>
+<footer class="foot"><div class="in"><div class="qrs"><a href="https://www.google.com/maps/search/?api=1&amp;query=27.0625752%2C74.8527976&amp;query_place_id=ChIJLeICywODazkRglbOvEHde6Q" target="_blank" rel="noopener"><svg viewBox="0 0 53 53" class="segno"><path class="qrline" stroke="#0b2468" d="M4 4.5h7m2 0h3m1 0h5m2 0h3m2 0h7m1 0h1m2 0h1m1 0h7m-45 1h1m5 0h1m3 0h2m1 0h3m1 0h3m2 0h1m3 0h8m1 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h2m2 0h1m1 0h2m4 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m3 0h6m4 0h1m1 0h1m1 0h1m2 0h1m7 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m6 0h3m2 0h1m1 0h12m1 0h4m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m1 0h2m4 0h2m3 0h2m3 0h1m4 0h5m4 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-35 1h1m1 0h1m1 0h1m4 0h2m3 0h1m2 0h1m1 0h1m1 0h2m1 0h3m-37 1h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h13m1 0h1m1 0h1m3 0h1m1 0h1m-38 1h2m4 0h1m1 0h1m4 0h2m3 0h1m2 0h1m3 0h2m6 0h1m1 0h1m2 0h2m2 0h1m-45 1h1m2 0h2m1 0h2m1 0h3m2 0h3m1 0h3m2 0h1m1 0h1m1 0h3m2 0h4m8 0h1m-45 1h1m1 0h4m1 0h6m1 0h1m2 0h2m2 0h1m2 0h1m2 0h5m2 0h2m3 0h1m1 0h1m1 0h2m-43 1h5m2 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h3m1 0h5m1 0h1m1 0h2m-38 1h2m2 0h1m1 0h4m1 0h1m1 0h9m2 0h2m2 0h1m1 0h3m1 0h1m-38 1h1m2 0h4m1 0h1m2 0h2m1 0h1m2 0h2m2 0h2m1 0h5m2 0h1m1 0h1m2 0h1m1 0h6m-43 1h3m1 0h1m1 0h2m2 0h1m1 0h6m2 0h1m3 0h1m1 0h2m1 0h3m2 0h3m2 0h2m-42 1h1m1 0h6m1 0h3m1 0h1m3 0h5m5 0h1m1 0h1m2 0h1m1 0h2m1 0h1m6 0h1m-41 1h2m1 0h5m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m-43 1h2m2 0h4m1 0h1m6 0h1m4 0h2m1 0h1m2 0h1m3 0h2m2 0h1m1 0h1m1 0h4m1 0h1m-43 1h1m1 0h2m2 0h1m2 0h1m4 0h3m3 0h4m3 0h1m2 0h2m2 0h3m4 0h2m-44 1h1m1 0h7m2 0h1m2 0h2m1 0h1m1 0h5m1 0h1m1 0h2m1 0h1m1 0h1m2 0h8m-44 1h5m3 0h1m3 0h1m2 0h3m2 0h1m3 0h1m2 0h2m2 0h1m4 0h1m3 0h1m3 0h1m-45 1h1m2 0h2m1 0h1m1 0h1m2 0h2m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-44 1h1m1 0h2m3 0h1m4 0h3m2 0h3m3 0h1m2 0h2m1 0h2m4 0h1m3 0h2m2 0h1m-44 1h1m2 0h5m1 0h2m3 0h1m1 0h1m2 0h6m2 0h6m1 0h7m2 0h1m-44 1h3m4 0h1m2 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h5m2 0h1m-45 1h1m1 0h1m1 0h3m1 0h4m4 0h1m3 0h4m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-44 1h1m3 0h1m8 0h3m1 0h2m3 0h1m2 0h1m1 0h2m3 0h2m3 0h1m2 0h1m2 0h2m-43 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m3 0h1m1 0h3m4 0h2m3 0h1m1 0h2m2 0h2m-42 1h2m3 0h2m1 0h3m1 0h1m1 0h1m1 0h2m1 0h6m1 0h1m2 0h2m3 0h1m3 0h3m-43 1h1m4 0h3m6 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m-45 1h1m2 0h1m1 0h1m4 0h3m1 0h2m1 0h2m3 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h4m-42 1h1m1 0h5m1 0h3m6 0h1m3 0h5m1 0h2m2 0h1m3 0h2m2 0h1m3 0h2m-45 1h1m1 0h2m10 0h2m2 0h1m1 0h2m1 0h1m3 0h1m3 0h2m2 0h1m5 0h1m2 0h1m-41 1h1m1 0h1m3 0h5m1 0h4m1 0h2m3 0h1m6 0h2m1 0h1m1 0h2m1 0h1m1 0h2m-44 1h4m4 0h2m3 0h2m1 0h2m1 0h4m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h3m-42 1h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h7m1 0h5m3 0h6m2 0h1m-37 1h1m1 0h5m3 0h3m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m3 0h1m3 0h1m-45 1h7m2 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m1 0h4m-44 1h1m5 0h1m1 0h2m1 0h5m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h1m2 0h1m1 0h6m1 0h2m1 0h1m2 0h10m2 0h1m-45 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h1m1 0h1m1 0h6m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m-43 1h1m1 0h3m1 0h1m4 0h4m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m1 0h3m-45 1h1m5 0h1m4 0h2m2 0h1m2 0h5m1 0h2m1 0h2m2 0h2m1 0h2m3 0h3m-42 1h7m1 0h1m3 0h1m3 0h1m2 0h1m2 0h3m1 0h3m1 0h2m4 0h3m2 0h1m1 0h1"/></svg><b>School location</b><span>Google Maps</span></a><a href="https://www.instagram.com/v_c_a_kuchaman_city/" target="_blank" rel="noopener"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0b2468" d="M4 4.5h7m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m4 0h1m3 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h5m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m6 0h3m1 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m-24 1h1m4 0h3m3 0h1m1 0h1m1 0h2m4 0h4m5 0h2m-33 1h1m1 0h1m1 0h2m1 0h3m2 0h3m1 0h4m1 0h1m1 0h1m4 0h3m-31 1h1m4 0h2m1 0h3m6 0h1m2 0h3m1 0h1m3 0h1m1 0h1m-31 1h3m2 0h1m2 0h1m3 0h1m3 0h1m5 0h2m1 0h1m1 0h5m-31 1h4m1 0h3m3 0h1m2 0h5m4 0h1m1 0h2m-25 1h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h4m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m4 0h2m1 0h2m1 0h1m-32 1h2m1 0h2m4 0h3m4 0h2m2 0h1m2 0h3m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m3 0h2m2 0h1m2 0h1m1 0h1m3 0h4m1 0h5m2 0h2m1 0h1m-32 1h1m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m1 0h5m3 0h1m1 0h2m1 0h1m-32 1h1m1 0h2m2 0h1m3 0h2m3 0h1m2 0h1m2 0h2m1 0h2m1 0h5m-31 1h1m1 0h4m2 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h2m3 0h4m-31 1h1m3 0h5m1 0h1m3 0h2m1 0h2m1 0h3m2 0h1m2 0h1m2 0h1m-32 1h1m1 0h1m1 0h1m3 0h1m2 0h1m3 0h3m1 0h1m5 0h2m2 0h2m1 0h1m-33 1h3m3 0h1m1 0h3m4 0h2m1 0h2m3 0h6m1 0h1m-23 1h4m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m6 0h3m1 0h3m2 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h3m1 0h1m7 0h2m1 0h6m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h4m1 0h2m1 0h1m1 0h3m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m2 0h2m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h4m1 0h2m1 0h2m2 0h5m-31 1h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h6m3 0h1"/></svg><b>Instagram</b><span>@v_c_a_kuchaman_city</span></a></div><p><b>Virat Children Academy</b></p><p>Narayanpura, Railway Station Road, Kuchaman City, Dist. Didwana-Kuchaman (341508)</p><p>Mobile: <a class="tel" href="tel:+919571133669">95711-33669</a>, <a class="tel" href="tel:+919571733669">95717-33669</a></p></div></footer>
+<button type="button" class="prt" id="pr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span>Print</span></button>
+<div id="quote" role="dialog" aria-modal="true" aria-label="Fee quotation" hidden><div class="qbar"><p id="qmsg" role="status">This slip prints on one A4 page.</p><button type="button" class="prt" id="qprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span>Print</span></button><button type="button" class="prt" id="qsave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Download</span></button><button type="button" class="prt" id="qnew" hidden>New registration</button><button type="button" id="qclose">Close</button></div>
+<article id="slip"><header><img src="img/logo.webp" width="520" height="428" alt=""><div><h2>Virat Children Academy</h2><p>Narayanpura, Railway Station Road, Kuchaman City, Dist. Didwana-Kuchaman (341508)</p><p>Mobile: 95711-33669, 95717-33669</p></div><div class="q"><b>Fee Quotation</b><p>Session 2027-28</p><p>Date: <span id="qdate"></span></p><p id="qby"></p></div></header><div id="qbody" style="display:contents"></div><div class="rm"><b>Remarks</b></div></article></div>
+<dialog aria-label="Enlarged page"><header><span>Tap the page to zoom</span><button type="button">Close</button></header><div class="view"><img alt=""></div></dialog>
+<script>
+{
+const D={"cls": [{"id": "nursery", "big": "Nursery to K.G.", "small": "", "name": "Nursery to K.G.", "row": 0, "h": -1}, {"id": "1", "big": "1", "small": "I", "name": "Class I", "row": 1, "h": 0}, {"id": "2", "big": "2", "small": "II", "name": "Class II", "row": 1, "h": 0}, {"id": "3", "big": "3", "small": "III", "name": "Class III", "row": 2, "h": 0}, {"id": "4", "big": "4", "small": "IV", "name": "Class IV", "row": 2, "h": 0}, {"id": "5", "big": "5", "small": "V", "name": "Class V", "row": 2, "h": 0}, {"id": "6", "big": "6", "small": "VI", "name": "Class VI", "row": 3, "h": 1}, {"id": "7", "big": "7", "small": "VII", "name": "Class VII", "row": 3, "h": 1}, {"id": "8", "big": "8", "small": "VIII", "name": "Class VIII", "row": 4, "h": 1}, {"id": "9", "big": "9", "small": "IX", "name": "Class IX", "row": 5, "h": 2}, {"id": "10", "big": "10", "small": "X", "name": "Class X", "row": 6, "h": 2}, {"id": "11arts", "big": "11 Arts", "small": "XI", "name": "Class XI (Arts)", "row": 7, "h": 2}, {"id": "11science", "big": "11 Science", "small": "XI", "name": "Class XI (Science)", "row": 8, "h": 2}, {"id": "12arts", "big": "12 Arts", "small": "XII", "name": "Class XII (Arts)", "row": 9, "h": 2}, {"id": "12science", "big": "12 Science", "small": "XII", "name": "Class XII (Science)", "row": 10, "h": 2}], "fee": {"cbse": [["Nursery to K.G.", "20,000/-", "10,000/-", "10,000/-", "40,000/-"], ["I – II", "23,000/-", "11,500/-", "11,500/-", "46,000/-"], ["III – V", "24,000/-", "12,000/-", "12,000/-", "48,000/-"], ["VI – VII", "27,500/-", "13,750/-", "13,750/-", "55,000/-"], ["VIII", "29,000/-", "14,500/-", "14,500/-", "58,000/-"], ["IX", "37,500/-", "18,750/-", "18,750/-", "75,000/-"], ["X", "37,500/-", "18,750/-", "18,750/-", "75,000/-"], ["XI (Arts)", "40,000/-", "20,000/-", "20,000/-", "80,000/-"], ["XI (Science)", "40,000/-", "20,000/-", "20,000/-", "80,000/-"], ["XII (Arts)", "42,500/-", "21,250/-", "21,250/-", "85,000/-"], ["XII (Science)", "42,500/-", "21,250/-", "21,250/-", "85,000/-"]], "en": [["Nursery to K.G.", "20,000/-", "10,000/-", "10,000/-", "40,000/-"], ["I – II", "21,000/-", "10,500/-", "10,500/-", "42,000/-"], ["III – V", "22,500/-", "11,250/-", "11,250/-", "45,000/-"], ["VI – VII", "25,000/-", "12,500/-", "12,500/-", "50,000/-"], ["VIII", "26,500/-", "13,250/-", "13,250/-", "53,000/-"], ["IX", "32,500/-", "16,250/-", "16,250/-", "65,000/-"], ["X", "32,500/-", "16,250/-", "16,250/-", "65,000/-"], ["XI (Arts)", "32,500/-", "16,250/-", "16,250/-", "65,000/-"], ["XI (Science)", "35,000/-", "17,500/-", "17,500/-", "70,000/-"], ["XII (Arts)", "35,000/-", "17,500/-", "17,500/-", "70,000/-"], ["XII (Science)", "37,500/-", "18,750/-", "18,750/-", "75,000/-"]], "hi": [["Nursery to K.G.", "20,000/-", "10,000/-", "10,000/-", "40,000/-"], ["I – II", "21,000/-", "10,500/-", "10,500/-", "42,000/-"], ["III – V", "22,500/-", "11,250/-", "11,250/-", "45,000/-"], ["VI – VII", "25,000/-", "12,500/-", "12,500/-", "50,000/-"], ["VIII", "26,500/-", "13,250/-", "13,250/-", "53,000/-"], ["IX", "30,000/-", "15,000/-", "15,000/-", "60,000/-"], ["X", "30,000/-", "15,000/-", "15,000/-", "60,000/-"], ["XI (Arts)", "30,000/-", "15,000/-", "15,000/-", "60,000/-"], ["XI (Science)", "32,500/-", "16,250/-", "16,250/-", "65,000/-"], ["XII (Arts)", "32,500/-", "16,250/-", "16,250/-", "65,000/-"], ["XII (Science)", "35,000/-", "17,500/-", "17,500/-", "70,000/-"]]}, "cbse": {"notes": ["Parents will buy books and stationery themselves.", "If admission is withdrawn within 20 days of taking it, the registration fee will not be refunded.", "One month’s hostel fee will be deducted; after 20 days, the first installment will apply."], "spnotes": ["The student or parent will buy the personal kit, uniform and equipment needed for sports training.", "Once paid, the Sports Fee will not be refunded in any situation.", "Discipline and being on time are compulsory during sports training.", "For state and national level competitions, travel and registration costs must be paid separately."], "ch": {"day": [["Registration Fee (new admission only)", "₹ 5,000/-"], ["Sports Activity", "₹ 10,000/-"]], "host": [["Registration Fee (bed, mattress, almirah, bedsheet and laundry, for use only)", "₹ 15,000/-"], ["Sports Activity", "₹ 15,000/-"]]}, "hostel": {"five": [["I – V (Five Seater)", "65,000/-", "32,500/-", "32,500/-", "1,30,000/-"], ["VI – VIII (Five Seater)", "70,000/-", "35,000/-", "35,000/-", "1,40,000/-"], ["IX – XII (Five Seater)", "75,000/-", "37,500/-", "37,500/-", "1,50,000/-"]], "four": [["I – V (Four Seater)", "72,500/-", "36,250/-", "36,250/-", "1,45,000/-"], ["VI – VIII (Four Seater)", "77,500/-", "38,750/-", "38,750/-", "1,55,000/-"], ["IX – XII (Four Seater)", "82,500/-", "41,250/-", "41,250/-", "1,65,000/-"]]}, "sp": [["Shooting", "3,000/-"], ["Cricket", "3,000/-"], ["Table Tennis", "1,000/-"], ["Skating", "1,000/-"], ["Boxing", "1,000/-"], ["Kabaddi", "Free"], ["Kho-Kho", "Free"], ["Badminton", "Free"], ["Yoga", "Free"], ["Gymnastics", "Free"], ["Physical Training", "Free"], ["Volleyball", "Free"], ["Chess", "Free"], ["Athletics (100 m / 400 m)", "Free"]]}, "rbse": {"notes": ["If a student joins Class IX or XI (RBSE) after passing from another board, a board change fee of ₹ 2,000/- will be charged.", "Parents will buy books and stationery themselves.", "If admission is withdrawn within 20 days of taking it, the registration fee will not be refunded.", "One month’s hostel fee will be deducted; after 20 days, the first installment will apply."], "spnotes": ["The student or parent will buy the personal kit, uniform and equipment needed for sports training.", "Once paid, the Sports Fee will not be refunded in any situation.", "Discipline and being on time are compulsory during sports training.", "For state and national level competitions, travel and registration costs must be paid separately."], "ch": {"day": [["Registration Fee (new admission only)", "₹ 5,000/-"], ["Sports Activity", "₹ 10,000/-"]], "host": [["Registration Fee (bed, mattress, almirah, bedsheet and laundry, for use only)", "₹ 15,000/-"], ["Sports Activity", "₹ 15,000/-"]]}, "hostel": {"five": [["I – V (Five Seater)", "65,000/-", "32,500/-", "32,500/-", "1,30,000/-"], ["VI – VIII (Five Seater)", "70,000/-", "35,000/-", "35,000/-", "1,40,000/-"], ["IX – XII (Five Seater)", "75,000/-", "37,500/-", "37,500/-", "1,50,000/-"]], "four": [["I – V (Four Seater)", "72,500/-", "36,250/-", "36,250/-", "1,45,000/-"], ["VI – VIII (Four Seater)", "77,500/-", "38,750/-", "38,750/-", "1,55,000/-"], ["IX – XII (Four Seater)", "82,500/-", "41,250/-", "41,250/-", "1,65,000/-"]]}, "sp": [["Shooting", "3,000/-"], ["Cricket", "3,000/-"], ["Table Tennis", "1,000/-"], ["Skating", "1,000/-"], ["Boxing", "1,000/-"], ["Kabaddi", "Free"], ["Kho-Kho", "Free"], ["Badminton", "Free"], ["Yoga", "Free"], ["Gymnastics", "Free"], ["Physical Training", "Free"], ["Volleyball", "Free"], ["Chess", "Free"], ["Athletics (100 m / 400 m)", "Free"]]}, "moveFee": 2000};
+const $=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),hi=s=>/[\u0900-\u097f]/.test(s)?`<span lang="hi">${esc(s)}</span>`:esc(s);
+const num=a=>+a.replace(/\D/g,''),rs=n=>'₹\u00a0'+plain(n),plain=n=>(typeof n==='string'?num(n):n).toLocaleString('en-IN')+'/-';
+const S={child:'',father:'',mobile:'',place:'',ok:false,cls:'',board:'',medium:'',stay:'day',adm:'new',other:'no',sport:[]};
+const INST=['I Installment (Admission Time)','II Installment (July)','III Installment (October)'];
+const TAG='ये आपके बच्चे की फीस है',TAGH='ये आपके बच्चे की हॉस्टल फीस है';
+const INFO=['child','father','mobile','place'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const by=()=>window.JOB?.by||window.COUNTER?.name||'';      /* who at the counter made this registration */
+let changed=null;      /* app.js: saves the choices in the school's own list */
+const show=b=>{all('.board').forEach(x=>x.hidden=x.id!==b);all('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b))};
+const ready=()=>!!(S.ok&&S.cls&&S.board&&(S.board==='cbse'||S.medium));
+
+/* ---- the sum: every amount is a cell of the school's own document ---- */
+function calc(){
+  const c=D.cls.find(x=>x.id===S.cls),B=D[S.board],key=S.board==='cbse'?'cbse':S.medium,f=D.fee[key][c.row];
+  const host=S.stay!=='day',h=host?B.hostel[S.stay][c.h]:null,ch=B.ch[host?'host':'day'];
+  const games=S.sport.filter(x=>x!=='none').map(i=>B.sp[+i]);
+  const move=S.board==='rbse'&&/^(9|11)/.test(c.id);
+  const reg=host||S.adm==='new',act=host||games.length>0,oth=move&&S.other==='yes';
+  const total=num(f[4])+(h?num(h[4]):0)+(reg?num(ch[0][1]):0)+(act?num(ch[1][1]):0)+(oth?D.moveFee:0);
+  const inst=[1,2,3].map(i=>num(f[i])+(h?num(h[i]):0));
+  return{c,B,key,f,host,h,ch,games,move,reg,act,oth,total,inst,month:games.reduce((a,g)=>a+(g[1]==='Free'?0:num(g[1])),0)};
+}
+const split=(v,k)=>`<div class="split" style="grid-template-columns:${v.map(x=>`minmax(0,${x/1000}fr)`).join(' ')}">`+v.map((x,i)=>`<div><b>${plain(x)}</b><span>${['I Installment<br>(Admission Time)','II<br>(July)','III<br>(October)'][i]}</span></div>`).join('')+'</div>';
+
+/* ---- number that counts up to the new total ---- */
+let shown=0,raf=0;
+function count(to){
+  const put=n=>all('[data-total]').forEach(e=>e.textContent=rs(n));
+  cancelAnimationFrame(raf);clearTimeout(count.t);const from=shown;shown=to;
+  if(calm.matches||from===to||document.hidden)return put(to);
+  const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/600),q=1-(1-p)**3;put(p<1?Math.round((from+(to-from)*q)/50)*50:to);if(p<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);count.t=setTimeout(()=>put(to),900);
+}
+
+function draw(){
+  changed?.();
+  for(const k of INFO)if($(k).value!==S[k])$(k).value=S[k];
+  document.body.classList.toggle('locked',!S.ok);      /* no fee anywhere on the page before the details are filled in */
+  $('info').hidden=S.ok;$('kid').hidden=$('steps').hidden=!S.ok;$('kidt').innerHTML=`<b>${esc(S.child)}</b><br>${hi('Father:')} ${esc(S.father)} | ${esc(S.mobile)} | ${esc(S.place)}${by()?`<br><span class="by">Registered by ${esc(by())}</span>`:''}`;
+  const c=D.cls.find(x=>x.id===S.cls),nur=!!c&&c.h<0;
+  if(nur)S.stay='day';
+  for(const k of['cls','board','medium','stay','adm','other'])all(`input[name=${k}]`).forEach(r=>r.checked=r.value===S[k]);
+  all('input[name=sport]').forEach(r=>r.checked=S.sport.includes(r.value));
+  $('stay-five').disabled=$('stay-four').disabled=nur;$('nohostel').hidden=!nur;
+  $('med').hidden=S.board!=='rbse';
+  const ok=ready();$('res').hidden=!ok;$('bar').hidden=!ok;$('wait').hidden=ok;
+  $('wait').textContent=!S.cls&&!S.board?'Choose a class and a board, and the fee will show here.':!S.cls?'Now choose a class above.':!S.board?'Now choose a board.':'Now choose a medium.';
+  $('pr').hidden=document.querySelector('.bp').hidden=!(ok&&S.sport.length);
+  if(!ok){marks(null);return}
+  const r=calc(),{f,h,ch,host,games}=r;
+  const med=S.board==='rbse'?(S.medium==='en'?' | English Medium':' | '+hi('Hindi Medium')):'';
+  const who=`${esc(r.c.name)} | ${S.board.toUpperCase()}${med}`;
+  $('fee').innerHTML=`<p class="who">${who}</p><p class="lab">Annual School Fee</p><p class="big">${rs(f[4])}</p>`+split([1,2,3].map(i=>num(f[i])));
+  for(const k of['five','four'])$('p-'+k).textContent=nur?'':rs(r.B.hostel[k][r.c.h][4]);
+  $('admf').hidden=host;$('p-new').textContent='+ '+rs(r.B.ch.day[0][1]);
+  $('othf').hidden=!r.move;$('p-yes').textContent='+ '+rs(D.moveFee);
+  $('must').hidden=!host;$('must').textContent=`For hostel students, the Registration Fee of ${rs(ch[0][1])} and the Sports Activity fee of ${rs(ch[1][1])} are both compulsory.`;
+  $('act').textContent='You can choose more than one sport. '+(host?`The Sports Activity fee of ${rs(ch[1][1])} is compulsory and already added.`:`If you take any sport, the Sports Activity fee of ${rs(ch[1][1])} is added.`);
+  const L=(a,b,k='',s='')=>`<div class="${k}"><dt>${a}</dt><dd>${b}${s}</dd></div>`,no='No',I=v=>v.map((x,i)=>L(INST[i],rs(x),'i')).join('');
+  let t=L('Annual School Fee',rs(f[4]),'m')+I(f.slice(1,4));
+  t+=host?L(`Annual Hostel Charges – ${S.stay==='five'?'Five':'Four'} Seater`,rs(h[4]),'m')+I(h.slice(1,4)):L('Hostel',no,'x');
+  const MU=host?'<em class="mustnote">Compulsory</em>':'',mk=host?'must':'';
+  t+=r.reg?L(hi(ch[0][0])+MU,rs(ch[0][1]),mk):L(hi(ch[0][0]),no,'x');
+  if(r.move)t+=r.oth?L(hi('Board Change Fee'),rs(D.moveFee)):L(hi('Board Change Fee'),no,'x');
+  if(r.act)t+=L(hi(ch[1][0])+MU,rs(ch[1][1]),mk);
+  if(!games.length)t+=L('Sports Academy',no,'x');
+  const mon=r.month?`<p class="mon">+ ${rs(r.month)} ${hi('a month')} <span>(${games.filter(g=>g[1]!=='Free').map(g=>esc(g[0])).join(', ')})</span></p>`:'';
+  const gl=games.map(g=>L('Sports Academy: '+esc(g[0]),g[1]==='Free'?'Free':rs(g[1]),'',g[1]==='Free'?'':'<small>a month</small>')).join('');
+  const done=S.sport.length>0;$('wait2').hidden=done;$('sum').hidden=!done;
+  $('sum').innerHTML=`<div class="top"><img src="img/logo.webp" alt="" width="520" height="428"><div><b>Virat Children Academy</b><span>Annual Fee Structure 2027-28</span></div>${by()?`<em class="by">Registered by<b>${esc(by())}</b></em>`:''}</div><div class="body"><p class="who">${who} | ${host?'Hosteller':'Day Scholar'}</p>`+
+    `<p class="lab">${hi('Total fee for the year')}</p><p class="big" data-total>${rs(shown||r.total)}</p>${mon}<h4>${host?'School and hostel installments':'School fee installments'}</h4>${split(r.inst)}`+
+    `<h4>What is in the total</h4><dl>${t}${L(hi('Total fee for the year'),rs(r.total),'tot')}${gl}</dl>${r.month?'<p class="end">Monthly sports fees are not added to the total for the year.</p>':''}<div class="acts"><button type="button" class="prt" data-slip>${$('pr').innerHTML}</button>${$('qsave')?`<button type="button" class="prt" data-save>${$('qsave').innerHTML}</button>`:''}</div><a class="go" href="#full">See my row in the full structure</a></div>`;
+  $('barm').innerHTML=r.month?`+ ${rs(r.month)} ${hi('a month')}`:'';
+  count(r.total);marks(r);
+}
+
+/* ---- the child's own rows in the complete structure: colour, tag and a ring that keeps running ---- */
+const NS='http://www.w3.org/2000/svg';let rings=[];
+function place(g){
+  const w=g.wrap.getBoundingClientRect();if(!w.width)return;
+  const b=g.els.map(e=>e.getBoundingClientRect()),p=g.pad,x=Math.min(...b.map(q=>q.left))-w.left-p,y=Math.min(...b.map(q=>q.top))-w.top-p;
+  const W=Math.max(...b.map(q=>q.right))-w.left+p-x,H=Math.max(...b.map(q=>q.bottom))-w.top+p-y;
+  Object.assign(g.svg.style,{left:x+'px',top:y+'px',width:W+'px',height:H+'px'});g.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(const r of g.svg.children)for(const[k,v]of Object.entries({x:3,y:3,width:W-6,height:H-6,rx:Math.min(18,H/2-3),pathLength:100}))r.setAttribute(k,v);
+}
+function ring(els){
+  if(!els.length)return;const wrap=els[0].closest('.tw'),svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class',els[0].tagName==='TD'?'ring on':'ring');svg.setAttribute('aria-hidden','true');
+  for(const k of['track','c1','c2']){const r=document.createElementNS(NS,'rect');r.setAttribute('class',k);svg.append(r)}
+  wrap.append(svg);const g={wrap,els,svg,pad:els[0].tagName==='TD'?0:6};rings.push(g);place(g);
+}
+const ro=new ResizeObserver(()=>rings.forEach(place));all('.tw').forEach(w=>ro.observe(w));document.fonts?.ready.then(()=>rings.forEach(place));
+function marks(r){
+  rings.forEach(g=>g.svg.remove());rings=[];all('tr.tag').forEach(x=>x.remove());all('.me').forEach(x=>x.classList.remove('me'));all('.spnote').forEach(x=>x.hidden=true);
+  if(!r)return;
+  const T=all(`#${S.board} table.fee`),own=(table,k,text)=>{const row=table.tBodies[0].rows[k],tag=document.createElement('tr');tag.className='tag';tag.innerHTML=`<td colspan="5" lang="hi">${text}</td>`;row.before(tag);row.classList.add('me');return[tag,row]};
+  const jobs=[own(T[r.key==='hi'?1:0],r.c.row,TAG)];
+  if(r.host)jobs.push(own(T[(S.board==='rbse'?2:1)+(S.stay==='four')],r.c.h,TAGH));
+  const ct=all(`#${S.board} table.ch`)[r.host?1:0].tBodies[0].rows,cr=[r.reg&&ct[0],r.act&&ct[1]].filter(Boolean);
+  cr.forEach(x=>x.classList.add('me'));jobs.push(cr);
+  const sp=document.querySelector(`#${S.board} table.sp`).tBodies[0].rows,n=sp.length;
+  S.sport.filter(x=>x!=='none').forEach(i=>{const row=sp[i%n],k=i<n?0:2,cells=[row.cells[k],row.cells[k+1]];cells.forEach(x=>x.classList.add('me'));jobs.push(cells)});
+  document.querySelector(`#${S.board} .spnote`).hidden=!r.games.length;
+  jobs.forEach(ring);
+}
+
+document.querySelector('.pk').addEventListener('change',e=>{
+  const t=e.target,was=ready(),had=S.sport.length;if(t.closest('#info'))return;
+  if(t.name==='sport')S.sport=!t.checked?S.sport.filter(x=>x!==t.value):t.value==='none'?['none']:[...S.sport.filter(x=>x!=='none'),t.value].sort((a,b)=>a-b);
+  else S[t.name]=t.value;
+  if(t.name==='board')show(S.board);
+  draw();
+  if(!was&&ready())$('fee').scrollIntoView({block:'start'});
+  else if(t.name==='sport'&&!had&&t.value==='none')$('sum').scrollIntoView({block:'start'});
+});
+document.addEventListener('click',e=>{if(e.target.closest('.go')){e.preventDefault();show(S.board);document.querySelector(`#${S.board} tr.tag`)?.scrollIntoView({block:'center'})}else if(e.target.closest('#bar button:not([data-slip])'))$(S.sport.length?'sum':'sports').scrollIntoView({block:'start'})});
+let low=false;const lift=()=>{const off=$('bar').classList.contains('off');$('pr').classList.toggle('up',low&&!off);$('pr').classList.toggle('dup',low||off)};      /* on a phone the bar and the summary card have their own print button */
+new IntersectionObserver(x=>{$('bar').classList.toggle('off',x.at(-1).isIntersecting);lift()},{rootMargin:'0px 0px -90px'}).observe($('sum'));
+new IntersectionObserver(x=>{low=x.at(-1).isIntersecting;lift()}).observe($('bar'));
+all('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.b);rings.forEach(place)}));
+
+/* ---- parent's details: kept on this page only ---- */
+const tidy=s=>s.replace(/\s+/g,' ').trim(),phone=s=>{let d=s.replace(/[०-९]/g,c=>c.charCodeAt(0)-0x966).replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);return/^[6-9]\d{9}$/.test(d)?d:''};
+const NEED={child:'Please write your child’s name.',father:'Please write the father’s name.',mobile:'Please write a correct 10-digit mobile number.',place:'Please write your village or city.'};
+const flag=(k,bad)=>{$(k).setAttribute('aria-invalid',bad);$('e-'+k).hidden=!bad;$('e-'+k).textContent=bad?NEED[k]:''};
+$('info').addEventListener('input',e=>{S[e.target.name]=e.target.value;if(e.target.getAttribute('aria-invalid')==='true')flag(e.target.name,false)});
+$('info').addEventListener('submit',e=>{
+  e.preventDefault();const v=Object.fromEntries(INFO.map(k=>[k,k==='mobile'?phone($(k).value):tidy($(k).value)])),bad=INFO.filter(k=>k==='mobile'?!v[k]:!/\p{L}[\p{L}\p{M}]/u.test(v[k]));      /* a real word, not only a dot or a number */
+  INFO.forEach(k=>flag(k,bad.includes(k)));if(bad.length)return $(bad[0]).focus();
+  Object.assign(S,v,{ok:true});draw();$('kid').scrollIntoView({block:'start'});
+});
+$('edit').addEventListener('click',()=>{S.ok=false;draw();$('child').focus()});
+
+/* ---- the quotation slip: everything the parent chose, on one A4 page ---- */
+function slip(){
+  const r=calc(),{f,h,ch,host,games}=r,row=(a,v,k='')=>`<tr class="${k}"><th scope="row" colspan="${v.length>1?1:4}">${a}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`,d=(a,b,k='')=>`<div class="${k}"><dt>${a}</dt><dd>${b}</dd></div>`;
+  const must=host?' <em>(Compulsory)</em>':'',rq=host?'rq':'',paid=games.filter(g=>g[1]!=='Free').length;
+  $('qdate').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('qby').textContent=by()?'Registered by: '+by():'';
+  $('qbody').innerHTML=`<div class="kidn"><div><span>Student’s Name</span><b>${esc(S.child)}</b></div></div><dl class="ds">`+
+    d('Father’s Name',esc(S.father))+d('Mobile',esc(S.mobile))+d('From',esc(S.place),'w')+
+    d('Class',esc(r.c.name.replace(/^Class /,'')))+d('Board',S.board.toUpperCase()+(S.board==='rbse'?S.medium==='en'?', English Medium':', '+hi('Hindi Medium'):''))+
+    d('Hostel',host?`${S.stay==='five'?'Five':'Four'} Seater`:'No (Day Scholar)')+
+    (host?'':d('Admission',S.adm==='new'?'New admission':'Already studying here'))+(r.move?d('From another board',S.other==='yes'?'Yes':'No'):'')+
+    d('Sports',games.length>5?games.length+' sports (listed below)':games.length?games.map(g=>esc(g[0])).join(', '):'No','w')+'</dl>'+
+    `<table><thead><tr><th scope="col">Particulars</th><th scope="col">I Installment<small>Admission Time</small></th><th scope="col">II Installment<small>July</small></th><th scope="col">III Installment<small>October</small></th><th scope="col">Total</th></tr></thead><tbody>`+
+    row('Annual School Fee',[...f.slice(1,4).map(plain),rs(f[4])])+(host?row(`Annual Hostel Charges – ${S.stay==='five'?'Five':'Four'} Seater`,[...h.slice(1,4).map(plain),rs(h[4])]):'')+
+    (r.reg?row(hi(ch[0][0])+must,[rs(ch[0][1])],rq):'')+(r.oth?row(hi('Board Change Fee'),[rs(D.moveFee)]):'')+(r.act?row(hi(ch[1][0])+must,[rs(ch[1][1])],rq):'')+
+    row('Total Fee for the Year',[rs(r.total)],'tt')+'</tbody></table>'+
+    (games.length?`<h3>Sports Academy: Monthly Fee</h3><dl class="gm">${games.map(g=>d(esc(g[0]),g[1]==='Free'?'Free':rs(g[1]))).join('')}</dl>${paid?`<p class="gt"><b>Total per month: ${rs(r.month)}</b> (not added to the total for the year)</p>`:''}`:'')+
+    `<h3>Important Notes</h3><ul>${[...r.B.notes,...(games.length?r.B.spnotes:[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+const quote=$('quote'),sheet=document.createElement('style');sheet.textContent='@page{size:A4 portrait;margin:0}';let back=null;
+const fit=()=>{if(quote.hidden)return;const w=(quote.clientWidth-16)/794,h=(innerHeight-quote.firstElementChild.offsetHeight-16)/1043;$('slip').style.zoom=Math.min(1,w,Math.max(h,.85))};
+const rest=on=>[...document.body.children].forEach(x=>{if(x!==quote&&x.tagName!=='SCRIPT')x.inert=on});
+/* opened from the school's computer (print-app/server.py sets window.DIRECT, on phones too): the slip goes straight to the school's printer, with no print window */
+const say=(t,bad)=>{$('qmsg').textContent=t;$('qmsg').classList.toggle('bad',!!bad)};
+async function out(){
+  const b=$('qprint');if(b.disabled)return;b.disabled=true;
+  if(window.DIRECT){say('Sending the slip to the printer…');const r=await direct();say(r.text,!r.ok);b.querySelector('span').textContent=r.ok?'Print again':'Try again';$('qnew').hidden=!r.ok&&r.again!==false;b.disabled=r.again===false;return}
+  await Promise.all([document.fonts?.ready,$('slip').querySelector('img').decode().catch(()=>{})]);await new Promise(r=>setTimeout(r,250));
+  if(!quote.hidden)print();
+  setTimeout(()=>b.disabled=false,300);
+}
+function openSlip(){back=document.activeElement;slip();quote.hidden=false;document.body.classList.add('quoting');document.head.append(sheet);rest(true);document.documentElement.style.overflow='hidden';const p=$('slip'),m=p.querySelector('.rm');p.classList.remove('tight');if(m.offsetTop+m.offsetHeight>p.clientHeight-36)p.classList.add('tight');fit();quote.scrollTop=0;$('qclose').focus()}
+function closeSlip(){quote.hidden=true;document.body.classList.remove('quoting');sheet.remove();rest(false);document.documentElement.style.overflow='';back?.focus?.({preventScroll:true})}
+document.addEventListener('click',e=>{if(e.target.closest('#pr,[data-slip]')){changed?.(true);openSlip();if($('qprint'))out()}else if(e.target.closest('[data-save]')){openSlip();savePdf()}});
+$('qclose').addEventListener('click',closeSlip);$('qprint')?.addEventListener('click',out);$('qnew')?.addEventListener('click',()=>{if(!window.COUNTER)return location.reload();closeSlip();$('cnew').click()});addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!quote.hidden)closeSlip()});
+
+const box=document.querySelector('dialog'),view=box.querySelector('.view'),img=view.querySelector('img');
+all('.pics button').forEach(b=>b.addEventListener('click',()=>{const s=b.firstElementChild;img.classList.remove('zoom');img.src=s.getAttribute('src').replace('-s.jpg','-l.jpg');img.alt=s.alt;box.showModal()}));
+box.querySelector('header button').addEventListener('click',()=>box.close());
+img.addEventListener('click',e=>{const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;img.classList.toggle('zoom');view.scrollTo({left:x*img.offsetWidth-view.clientWidth/2,top:y*img.offsetHeight-view.clientHeight/2,behavior:'instant'})});
+
+const go=()=>{const h=location.hash.slice(1),b=h.match(/^(cbse|rbse)/);if(b){show(b[0]);$(h)?.scrollIntoView()}};
+addEventListener('hashchange',go);
+const start=d=>{for(const k in S)if(typeof d?.[k]===typeof S[k])S[k]=d[k];if(S.board)show(S.board);draw()};
+start({});go();if(window.JOB){start({...JOB,ok:true});openSlip()}
+const VERSION="77ce5593c8c1";
+/* ---- only on the school's own website: home-screen app and updates that arrive by themselves ---- */
+if('serviceWorker' in navigator&&!window.DIRECT&&!window.JOB&&!window.COUNTER&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+const PRE=window.COUNTER?'c-':'',mem={get(k){try{return sessionStorage.getItem(PRE+k)}catch{return null}},set(k,v){try{sessionStorage.setItem(PRE+k,v)}catch{}},del(k){try{sessionStorage.removeItem(PRE+k)}catch{}}};
+/* the school's own list: from Continue on, the details and choices are saved in the school's Google Sheet. Its address is in sheet.js; without it nothing is sent */
+const LIST=!window.JOB&&/^https?:$/.test(location.protocol)&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SHEET||'')?window.SHEET:'';
+let entry=null,sending=false,wait=0,fails=0;
+const done=new Map(),pending=new Map();try{for(const[k,v]of JSON.parse(mem.get('pending')||'[]'))pending.set(k,v)}catch{}      /* what Google has, and what still has to go there (id -> the line as text) */
+if(LIST)$('why').textContent=window.COUNTER?'When you press Continue, this registration is saved under your name.':'When you press Continue, these details and your choices are saved in the school’s own list. Only the school can see it.';
+const kept=mem.get('keep');if(kept){mem.del('keep');try{entry=JSON.parse(mem.get('entry'));start(JSON.parse(kept))}catch{}}
+function record(){
+  if(!entry||entry.child!==S.child&&!window.COUNTER){entry={id:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),child:S.child,slip:false};mem.set('entry',JSON.stringify(entry))}      /* another child: a new line in the list. At the counter only “New registration” makes a new line */
+  const o={id:entry.id,child:S.child,father:S.father,mobile:S.mobile,place:S.place};if(!ready())return o;
+  const r=calc();return{...o,cls:r.c.name,board:S.board,medium:S.board==='rbse'?S.medium:'',stay:S.stay,adm:r.host?'':S.adm,other:r.move?S.other:'',sports:S.sport.includes('none')?['No sports']:r.games.map(g=>g[0]),total:r.total,month:r.month,slip:entry.slip};
+}
+function note(){if(S.ok){const o=record(),t=JSON.stringify(o);done.get(o.id)===t?pending.delete(o.id):pending.set(o.id,t)}mem.set('pending',JSON.stringify([...pending]))}
+async function save(leaving){
+  clearTimeout(wait);if(!LIST)return;note();if(window.COUNTER&&!COUNTER.token||sending&&!leaving)return;
+  const now=leaving?[...pending]:[...pending].slice(0,1);if(!now.length)return;sending=true;let ok=false,why='';if(window.COUNTER)COUNTER.state(pending.size);
+  await Promise.all(now.map(async([id,t])=>{
+    let r={};try{r=await(await fetch(LIST,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({do:'save',n:Date.now(),...JSON.parse(t),...window.COUNTER&&{token:COUNTER.token}}),keepalive:true,signal:AbortSignal.timeout?.(40000)})).json()}catch{}
+    if(r.ok||r.why==='bad'){ok=true;done.set(id,t);if(pending.get(id)===t)pending.delete(id)}why=r.why||why;
+  }));
+  sending=false;clearTimeout(wait);note();fails=ok?0:fails+1;
+  if(window.COUNTER){if(why==='login')return COUNTER.lost();COUNTER.state(pending.size,why==='bad'?why:'')}
+  if(pending.size&&fails<=(window.COUNTER?1e9:20))wait=setTimeout(save,ok?1500:[4,6,10,15,30][Math.min(fails,5)-1]*1000);
+}
+if(LIST){
+  changed=slip=>{if(slip&&S.ok){record();entry.slip=true;mem.set('entry',JSON.stringify(entry))}clearTimeout(wait);wait=setTimeout(save,slip?100:2000)};changed();
+  addEventListener('pagehide',()=>save(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});addEventListener('online',()=>{fails=0;save()});
+}
+/* an app left open for days: when it comes back to the front, ask the website for its version and reload if it is newer, keeping what was typed */
+const fresh=async()=>{
+  if(document.hidden||!quote.hidden||!/^https?:$/.test(location.protocol))return;
+  try{const v=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(v&&v!==VERSION&&mem.get('tried')!==v){mem.set('tried',v);mem.set('keep',JSON.stringify(S));location.reload()}}catch{}
+};
+document.addEventListener('visibilitychange',fresh);addEventListener('online',fresh);
+const inApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(navigator.userAgent);
+if($('app')){$('app').hidden=inApp||location.protocol==='file:'||!!window.DIRECT?.pc;$('app-ios').hidden=android;$('app-android').hidden=ios}
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('add'))$('add').hidden=false});
+$('add')?.addEventListener('click',async()=>{if(!ask)return;ask.prompt();const c=await ask.userChoice;ask=null;$('add').hidden=true;if(c.outcome==='accepted')$('app').hidden=true});
+addEventListener('appinstalled',()=>{if($('app'))$('app').hidden=true});
+/* straight to the school's printer: send the choices to the school's computer, which makes and prints the slip */
+async function direct(){
+  let key=DIRECT.key;try{if(key)localStorage.setItem('k',key);else key=localStorage.getItem('k')||''}catch{}
+  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),110000);
+  try{
+    const r=await fetch('print',{method:'POST',headers:{'Content-Type':'application/json','X-Key':key},signal:stop.signal,body:JSON.stringify({...S,total:calc().total,by:by(),id:Date.now().toString(36)+Math.random().toString(36).slice(2)})});
+    return await r.json();
+  }catch{return{ok:false,text:'The school computer did not answer. Please check that it is on and that this phone is on the school Wi-Fi.'}}finally{clearTimeout(t)}
+}
+
+/* ---- the slip as a PDF file, made here in the browser and sent nowhere: the slip on the screen is redrawn on one A4 page ---- */
+async function slipFile(){
+  const p=$('slip'),pic=p.querySelector('img');await Promise.all([document.fonts?.ready,pic.decode().catch(()=>{})]);
+  const K=2.6,c=document.createElement('canvas'),g=c.getContext('2d'),rg=document.createRange(),zoom=p.style.zoom;p.style.zoom=1;
+  try{
+    const o=p.getBoundingClientRect();c.width=Math.round(o.width*K);c.height=Math.round(o.height*K);g.scale(K,K);g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.textBaseline='alphabetic';
+    const put=(t,r,cs)=>{      /* one word, exactly where the page shows it */
+      if(cs.textTransform==='uppercase')t=t.toUpperCase();g.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.fillStyle=cs.color;
+      const m=g.measureText(t),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;g.save();g.translate(r.left-o.left,r.top-o.top+(r.height-a-d)/2+a);if(m.width>0&&Math.abs(m.width-r.width)>.3)g.scale(r.width/m.width,1);g.fillText(t,0,0);g.restore();
+    };
+    const words=(n,cs)=>{
+      for(const m of n.data.matchAll(/\S+/g)){
+        const at=(i,l)=>{rg.setStart(n,i);rg.setEnd(n,i+l);return[...rg.getClientRects()].filter(r=>r.width)},r=at(m.index,m[0].length);
+        if(r.length<2){if(r.length)put(m[0],r[0],cs);continue}
+        const cut=window.Intl?.Segmenter?[...new Intl.Segmenter().segment(m[0])].map(x=>x.segment):[...m[0]];let i=m.index;      /* a very long word that goes on in the next line */
+        for(const x of cut){const q=at(i,x.length);if(q.length)put(x,q[0],cs);i+=x.length}
+      }
+    };
+    const draw=e=>{
+      const cs=getComputedStyle(e);if(cs.display==='none')return;const r=e.getBoundingClientRect(),x=r.left-o.left,y=r.top-o.top,w=r.width,h=r.height;
+      if(w&&h){
+        if(!/^transparent$|, 0\)$/.test(cs.backgroundColor)&&e!==p){g.fillStyle=cs.backgroundColor;g.fillRect(x,y,w,h)}
+        const mid=/^(TABLE|TH|TD)$/.test(e.tagName),side=s=>cs[`border${s}Style`]==='none'?0:parseFloat(cs[`border${s}Width`])||0,T=side('Top'),R=side('Right'),B=side('Bottom'),L=side('Left'),k=b=>mid?0:b/2;
+        const line=(b,s,...q)=>{if(!b)return;g.beginPath();g.lineWidth=b;g.strokeStyle=cs[`border${s}Color`];g.setLineDash(cs[`border${s}Style`]==='dotted'?[b,b*1.6]:[]);g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.stroke();g.setLineDash([])};
+        const round=parseFloat(cs.borderTopLeftRadius);
+        if(round&&T&&g.roundRect){g.beginPath();g.lineWidth=T;g.strokeStyle=cs.borderTopColor;g.roundRect(x+T/2,y+T/2,w-T,h-T,round);g.stroke()}
+        else{line(T,'Top',x,y+k(T),x+w,y+k(T));line(R,'Right',x+w-k(R),y,x+w-k(R),y+h);line(B,'Bottom',x,y+h-k(B),x+w,y+h-k(B));line(L,'Left',x+k(L),y,x+k(L),y+h)}
+        if(e.tagName==='IMG'){g.drawImage(e,x,y,w,h);return}
+        if(e.tagName==='LI'){rg.selectNodeContents(e);const q=rg.getClientRects()[0];if(q){g.beginPath();g.fillStyle='#94701f';g.arc(q.left-o.left-9,q.top-o.top+q.height/2+.5,1.9,0,7);g.fill()}}
+      }
+      for(const n of e.childNodes)n.nodeType===3?words(n,cs):n.nodeType===1&&draw(n);
+    };
+    draw(p);
+  }finally{p.style.zoom=zoom}
+  const jpg=new Uint8Array(await(await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('picture')),'image/jpeg',.93))).arrayBuffer());
+  const te=new TextEncoder,out=[],at=[];let n=0;const add=x=>{const b=typeof x==='string'?te.encode(x):x;out.push(b);n+=b.length},obj=(i,...x)=>{at[i]=n;add(i+' 0 obj\n');x.forEach(add);add('\nendobj\n')};
+  const W=595.28,H=841.89,h=H*276/297,draw=`q ${W} 0 0 ${h.toFixed(2)} 0 ${((H-h)/2).toFixed(2)} cm /S Do Q`;
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</S 4 0 R>>>>/Contents 5 0 R>>`);
+  obj(4,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`,jpg,'\nendstream');obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+  const x=n;add(`xref\n0 6\n0000000000 65535 f \n${[1,2,3,4,5].map(i=>String(at[i]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new File(out,`fee-slip-${S.child.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}.pdf`,{type:'application/pdf'});
+}
+async function savePdf(){
+  const b=$('qsave');if(b.disabled)return;b.disabled=true;say('Making the file…');
+  try{
+    const f=await slipFile();
+    if(/; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent))say('This app cannot save files. Please open this page in Chrome or Safari and press Download there.',true);
+    else if(ios&&inApp&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});say('Done.')}      /* an iPhone home-screen page has no downloads: “Save to Files” is in this list */
+    else{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('The slip is saved as a PDF. Please look in Downloads.')}
+  }catch(e){e?.name==='AbortError'?say('The slip was not saved.'):say('The file could not be made. Please press Download again.',true)}
+  b.disabled=false;
+}
+$('qsave').addEventListener('click',savePdf);
+
+/* ---- the counter: each person signs in with their own username, registers families and sees only their own list ---- */
+{
+const IST=19800000,dayOf=ms=>Math.floor((ms+IST)/864e5),at=(ms,o)=>new Date(ms).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',...o}),B=document.body;
+const SAY={wrong:'The username or password is not right. Please try again.',wait:'Too many wrong passwords. Please try again after 15 minutes.',busy:'The school’s list is busy. Please try again in a minute.',login:'Please log in again. Nothing you typed is lost.',bad:'The agent logins are not ready in the Google Sheet yet.',net:'The school’s list did not answer. Please check the internet and try again.'};
+let rows=[],day=true;
+async function call(o){const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000);try{return await(await fetch(LIST,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:stop.signal})).json()}catch{return{ok:false,why:'net'}}finally{clearTimeout(t)}}
+const fail=why=>{$('cerr').hidden=!why;$('cerr').textContent=SAY[why]||(why&&why.length>8?why:SAY.net)};
+const view=v=>{B.classList.toggle('cdoor',v==='door');B.classList.toggle('clist',v==='list');$('cnew').setAttribute('aria-pressed',v==='new');$('cmine').setAttribute('aria-pressed',v==='list');if(v!=='door')scrollTo(0,0)};
+function door(why){COUNTER.token='';mem.del('login');if(!quote.hidden)closeSlip();view('door');fail(why);$('cpass').value='';$(($('cuser').value=COUNTER.user||'')?'cpass':'cuser').focus()}
+COUNTER.lost=()=>door('login');
+COUNTER.state=(left,bad)=>{const e=$('csave');e.textContent=bad==='bad'?'This registration was not accepted. Please check the details.':left?fails?'Not saved yet. Trying again…':'Saving…':'Saved ✓';e.classList.toggle('bad',!!bad||(!!left&&fails>0))};
+function enter(r){Object.assign(COUNTER,{token:r.token,user:r.user,name:r.name});mem.set('login',JSON.stringify({token:r.token,user:r.user,name:r.name}));$('cname').textContent=r.name;fail('');view('new');draw();fails=0;save();if(r.rows)take(r)}
+$('clogin').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('center'),user=$('cuser').value.trim().toLowerCase();if(b.disabled)return;note();
+  if(COUNTER.user&&COUNTER.user!==user&&pending.size)return fail(`${COUNTER.name} has ${pending.size} registration(s) here that are not saved yet. Please log in as “${COUNTER.user}” first.`);
+  const other=COUNTER.user&&COUNTER.user!==user;b.disabled=true;b.textContent='Opening…';fail('');const r=await call({do:'counter',user,pass:$('cpass').value});b.disabled=false;b.textContent='Log in';
+  if(!r.ok){fail(r.why);$('cpass').select();return}
+  $('cpass').value='';if(other)clean();enter(r);if(!S.ok)$('child').focus();
+});
+$('ceye').addEventListener('click',()=>{const on=$('cpass').type==='password';$('cpass').type=on?'text':'password';$('ceye').textContent=on?'Hide':'Show';$('ceye').setAttribute('aria-pressed',on)});
+function clean(){save();entry=null;mem.del('entry');Object.assign(S,{child:'',father:'',mobile:'',place:'',ok:false,cls:'',board:'',medium:'',stay:'day',adm:'new',other:'no',sport:[]});INFO.forEach(k=>flag(k,false));draw()}
+$('cnew').addEventListener('click',()=>{if(!B.classList.contains('clist')||S.ok&&S.sport.length)clean();view('new');if(!S.ok)$('child').focus()});
+$('cmine').addEventListener('click',()=>{view('list');list();load()});
+$('cout').addEventListener('click',async()=>{
+  const b=$('cout');b.disabled=true;save();for(let i=0;i<40&&(pending.size||sending);i++){if(i%8===7)save();await new Promise(r=>setTimeout(r,250))}b.disabled=false;
+  if(pending.size){$('csave').textContent='Please wait: the last registration is not saved yet.';$('csave').classList.add('bad');return}
+  call({do:'logout',token:COUNTER.token});clean();rows=[];COUNTER.user=COUNTER.name='';door('');
+});
+/* the person's own list */
+function take(r){rows=r.rows.map(x=>({date:x[0]||0,child:x[2],father:x[3],mobile:x[4],place:x[5],cls:x[6],board:x[7],medium:x[8],stay:x[9],total:x[13]})).sort((a,b)=>b.date-a.date);list()}
+async function load(){const r=await call({do:'mine',token:COUNTER.token});if(r.ok)take(r);else if(r.why==='login')door('login');else{$('csay').textContent=SAY[r.why]||SAY.net}}
+function list(){
+  const today=rows.filter(r=>dayOf(r.date)===dayOf(Date.now())),q=$('cq').value.toLowerCase().trim().split(/\s+/).filter(Boolean),v=(day?today:rows).filter(r=>q.every(w=>[r.child,r.father,r.mobile,r.place].join(' ').toLowerCase().includes(w)));
+  $('cday').innerHTML=[[true,today.length,'Today'],[false,rows.length,'All my registrations']].map(([k,n,t])=>`<button type="button" data-k="${k?1:''}" aria-pressed="${k===day}"><b>${n.toLocaleString('en-IN')}</b>${t}</button>`).join('');
+  $('csay').textContent=v.length?'':q.length?'Nothing matches this search.':day?'No registration today yet.':'No registration yet.';
+  $('crows').innerHTML=v.map(r=>`<li><p class="cw"><span>${at(r.date,{day:'numeric',month:'short',year:'numeric'})}, ${at(r.date,{hour:'numeric',minute:'2-digit',hour12:true})}</span><b class="by">${esc(COUNTER.name)}</b></p><h3>${esc(r.child)}</h3><p>Father: ${esc(r.father)}</p><p><a href="tel:+91${esc(r.mobile)}">${esc(r.mobile)}</a> | ${esc(r.place)}</p>`+(r.cls?`<p>${esc([r.cls,r.board+(r.medium?', '+r.medium+' Medium':''),r.stay].join(' | '))}</p>${r.total===null?'':`<p class="ct">${rs(r.total)}</p>`}`:'<p>Class not chosen yet</p>')+'</li>').join('');
+}
+$('cday').addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=!!b.dataset.k;list()}});$('cq').addEventListener('input',list);
+let old=null;try{old=JSON.parse(mem.get('login'))}catch{}
+if(!LIST){door('');$('cask').hidden=true;$('cerr').hidden=false;$('cerr').textContent='The Google Sheet is not connected yet.'}
+else if(old?.token){enter(old);load()}else door('');
+}
+}
+</script></body></html>

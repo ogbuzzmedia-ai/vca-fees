@@ -91,7 +91,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 .next{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:8px;background:var(--pale);color:var(--d);font:700 20px Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}
 .kid{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:12px 14px;border:1.5px solid var(--m);border-radius:8px}.kid p{margin:0;line-height:1.45;overflow-wrap:anywhere}.kid b{color:var(--pale);font-size:20px}.kid button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--pale);border-radius:8px;background:none;color:var(--pale);font:700 16px Caladea,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}
 .prt{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:8px;background:var(--pale);color:var(--d);font:700 18px Caladea,Cambria,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}.prt svg{width:24px;height:24px;flex:none}
-.sum .prt{width:100%;min-height:52px;margin-top:16px}#pr{position:fixed;right:14px;bottom:14px;z-index:6;min-height:54px;padding:0 18px;border:2px solid var(--d);box-shadow:0 4px 16px #0b246866;transition:bottom .2s}#pr.up{bottom:104px}@media(max-width:1199px){#pr.dup{visibility:hidden}}
+.sum .prt{width:100%;min-height:52px}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}.locked .full,.locked .app,.locked .foot{display:none}.by{font-style:normal}.sum .top .by{margin-left:auto;text-align:right;font-size:14px;line-height:1.3;color:var(--pale)}.sum .top .by b{font:700 17px/1.25 Caladea,Cambria,"Noto Serif Devanagari",serif;color:#fff;text-transform:none;overflow-wrap:anywhere}#slip #qby{font-weight:700;color:var(--b);white-space:normal;width:0;min-width:100%;overflow-wrap:anywhere}#slip #qby:empty{display:none}#pr{position:fixed;right:14px;bottom:14px;z-index:6;min-height:54px;padding:0 18px;border:2px solid var(--d);box-shadow:0 4px 16px #0b246866;transition:bottom .2s}#pr.up{bottom:104px}@media(max-width:1199px){#pr.dup{visibility:hidden}}
 /* the quotation: one A4 page, readable without background colours too; 276 mm high, so nothing is cut when a printer is set to Letter paper */
 #quote{position:fixed;inset:0;z-index:20;overflow:auto;background:#5a6478}.qbar{position:sticky;top:0;left:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 10px;padding:8px 12px;background:var(--d);color:#fff}.qbar p{flex:1 1 200px;margin:0;line-height:1.4;font-size:16px}
 .qbar p.bad{color:#ffd9a0;font-weight:700}.qbar button{min-height:46px;padding:0 18px}.qbar #qclose{border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font:700 17px Caladea,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}
@@ -106,7 +106,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 #slip ul{margin:0;padding-left:16px;font-size:12px}#slip li{margin:0;padding:0;line-height:1.5}
 #slip .rm{flex:1 1 0;min-height:24mm;max-height:62mm;margin-top:4mm;padding:2mm 3mm;border:1.5px solid var(--b);border-radius:4px}#slip .rm b{color:var(--b);font-size:15px}
 @media print{html,body{background:#fff!important}body.quoting{min-height:0}body.quoting>:not(#quote){display:none!important}body.quoting #quote{position:static;overflow:visible;background:none}.qbar{display:none!important}#slip{zoom:1!important;width:100%;margin:0}@supports (-webkit-touch-callout:none){#slip{height:auto;padding:0;overflow:visible}#slip .rm{flex:none;height:42mm}}}
-#slip.tight{padding-top:7mm;padding-bottom:7mm}#slip.tight th,#slip.tight td{padding-top:3.5px;padding-bottom:3.5px}#slip.tight .ds div{padding:1.5px 0}#slip.tight .gm{grid-template-columns:repeat(4,1fr);gap:0 4mm;font-size:13px}#slip.tight .gm dd{font-size:13px}#slip.tight ul{columns:2;column-gap:8mm;font-size:11px}#slip.tight li{break-inside:avoid;line-height:1.4}#slip.tight h3{margin:2.5mm 0 1mm}#slip.tight table,#slip.tight .rm{margin-top:3mm}#slip.tight header{padding-bottom:2mm}#slip.tight .kidn{margin-top:2mm}
+#slip.tight{padding-top:7mm;padding-bottom:7mm}#slip.tight th,#slip.tight td{padding-top:3.5px;padding-bottom:3.5px}#slip.tight .ds div{padding:1.5px 0}#slip.tight .gm{grid-template-columns:repeat(4,1fr);gap:0 4mm;font-size:13px}#slip.tight .gm dd{font-size:13px}#slip.tight ul{columns:2;column-gap:8mm;font-size:11px}#slip.tight li{break-inside:avoid;line-height:1.4}#slip.tight h3{margin:2.5mm 0 1mm}#slip.tight table,#slip.tight .rm{margin-top:3mm}#slip.tight header{padding-bottom:2mm}#slip.tight .kidn{margin-top:2mm}#slip.tight .q p{line-height:1.2;font-size:12.5px}#slip.tight .rm{min-height:21mm}
 /* QR codes at the very end */
 .app{background:var(--cream);border-top:4px solid var(--g);padding:32px 0 34px}.app h2{color:var(--b);font-size:clamp(24px,6.5vw,34px)}.apps{display:grid;gap:0 32px}.app h3{margin:22px 0 10px}.app ol{margin:0;padding-left:24px}.app .next{background:var(--b);color:#fff;margin:4px 0 14px}@media(min-width:760px){.apps{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
 .qrs{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;margin:0 0 24px}.qrs a{display:block;background:#fff;color:var(--ink);border-radius:10px;text-align:center;text-decoration:none;padding:6px 8px 14px;line-height:1.35}.qrs svg{display:block;width:100%;height:auto}.qrs b{display:block;color:var(--b);font-size:18px}.qrs span{display:block;font-size:15px;overflow-wrap:anywhere}
@@ -115,7 +115,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 @media(max-width:520px){.split b{font-size:17px}.fee,.sp{font-size:15px}.fee th,.fee td{padding:11px 3px}.fee tbody th,.fee .l{padding-left:7px}.sp th,.sp td{padding:11px 4px}.sp .n,.sp .l{padding-left:7px}.s small{font-size:13px}}
 @media(max-width:350px){.fee,.sp{font-size:13.5px}label b{font-size:17px}.split b{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media(prefers-reduced-motion:reduce){.c1,.c2,tr.tag td{animation:none}}
-</style></head><body>
+</style></head><body class="locked">
 <div class="hero"><header class="mast"><div><div class="flag"><div><img src="img/logo.webp" width="520" height="428" alt="Virat Children Academy crest"></div></div>
 <div class="txt"><h1>Virat Children Academy</h1><p class="yr">Annual Fee Structure 2027-28</p><p>Classes Nursery to XII (Science &amp; Arts)</p><p>Mobile: <a class="tel" href="tel:+919571133669">95711-33669</a>, <a class="tel" href="tel:+919571733669">95717-33669</a></p></div></div></header>
 <section class="pk" id="fees"><div class="col">
@@ -225,8 +225,8 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 </div></div></section>
 <footer class="foot"><div class="in"><div class="qrs"><a href="https://www.google.com/maps/search/?api=1&amp;query=27.0625752%2C74.8527976&amp;query_place_id=ChIJLeICywODazkRglbOvEHde6Q" target="_blank" rel="noopener"><svg viewBox="0 0 53 53" class="segno"><path class="qrline" stroke="#0b2468" d="M4 4.5h7m2 0h3m1 0h5m2 0h3m2 0h7m1 0h1m2 0h1m1 0h7m-45 1h1m5 0h1m3 0h2m1 0h3m1 0h3m2 0h1m3 0h8m1 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h2m2 0h1m1 0h2m4 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m3 0h6m4 0h1m1 0h1m1 0h1m2 0h1m7 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m6 0h3m2 0h1m1 0h12m1 0h4m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m1 0h2m4 0h2m3 0h2m3 0h1m4 0h5m4 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-35 1h1m1 0h1m1 0h1m4 0h2m3 0h1m2 0h1m1 0h1m1 0h2m1 0h3m-37 1h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h13m1 0h1m1 0h1m3 0h1m1 0h1m-38 1h2m4 0h1m1 0h1m4 0h2m3 0h1m2 0h1m3 0h2m6 0h1m1 0h1m2 0h2m2 0h1m-45 1h1m2 0h2m1 0h2m1 0h3m2 0h3m1 0h3m2 0h1m1 0h1m1 0h3m2 0h4m8 0h1m-45 1h1m1 0h4m1 0h6m1 0h1m2 0h2m2 0h1m2 0h1m2 0h5m2 0h2m3 0h1m1 0h1m1 0h2m-43 1h5m2 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h3m1 0h5m1 0h1m1 0h2m-38 1h2m2 0h1m1 0h4m1 0h1m1 0h9m2 0h2m2 0h1m1 0h3m1 0h1m-38 1h1m2 0h4m1 0h1m2 0h2m1 0h1m2 0h2m2 0h2m1 0h5m2 0h1m1 0h1m2 0h1m1 0h6m-43 1h3m1 0h1m1 0h2m2 0h1m1 0h6m2 0h1m3 0h1m1 0h2m1 0h3m2 0h3m2 0h2m-42 1h1m1 0h6m1 0h3m1 0h1m3 0h5m5 0h1m1 0h1m2 0h1m1 0h2m1 0h1m6 0h1m-41 1h2m1 0h5m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m-43 1h2m2 0h4m1 0h1m6 0h1m4 0h2m1 0h1m2 0h1m3 0h2m2 0h1m1 0h1m1 0h4m1 0h1m-43 1h1m1 0h2m2 0h1m2 0h1m4 0h3m3 0h4m3 0h1m2 0h2m2 0h3m4 0h2m-44 1h1m1 0h7m2 0h1m2 0h2m1 0h1m1 0h5m1 0h1m1 0h2m1 0h1m1 0h1m2 0h8m-44 1h5m3 0h1m3 0h1m2 0h3m2 0h1m3 0h1m2 0h2m2 0h1m4 0h1m3 0h1m3 0h1m-45 1h1m2 0h2m1 0h1m1 0h1m2 0h2m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-44 1h1m1 0h2m3 0h1m4 0h3m2 0h3m3 0h1m2 0h2m1 0h2m4 0h1m3 0h2m2 0h1m-44 1h1m2 0h5m1 0h2m3 0h1m1 0h1m2 0h6m2 0h6m1 0h7m2 0h1m-44 1h3m4 0h1m2 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h5m2 0h1m-45 1h1m1 0h1m1 0h3m1 0h4m4 0h1m3 0h4m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-44 1h1m3 0h1m8 0h3m1 0h2m3 0h1m2 0h1m1 0h2m3 0h2m3 0h1m2 0h1m2 0h2m-43 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m3 0h1m1 0h3m4 0h2m3 0h1m1 0h2m2 0h2m-42 1h2m3 0h2m1 0h3m1 0h1m1 0h1m1 0h2m1 0h6m1 0h1m2 0h2m3 0h1m3 0h3m-43 1h1m4 0h3m6 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m-45 1h1m2 0h1m1 0h1m4 0h3m1 0h2m1 0h2m3 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h4m-42 1h1m1 0h5m1 0h3m6 0h1m3 0h5m1 0h2m2 0h1m3 0h2m2 0h1m3 0h2m-45 1h1m1 0h2m10 0h2m2 0h1m1 0h2m1 0h1m3 0h1m3 0h2m2 0h1m5 0h1m2 0h1m-41 1h1m1 0h1m3 0h5m1 0h4m1 0h2m3 0h1m6 0h2m1 0h1m1 0h2m1 0h1m1 0h2m-44 1h4m4 0h2m3 0h2m1 0h2m1 0h4m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h3m-42 1h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h7m1 0h5m3 0h6m2 0h1m-37 1h1m1 0h5m3 0h3m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m3 0h1m3 0h1m-45 1h7m2 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m1 0h4m-44 1h1m5 0h1m1 0h2m1 0h5m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h1m2 0h1m1 0h6m1 0h2m1 0h1m2 0h10m2 0h1m-45 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h1m1 0h1m1 0h6m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m-43 1h1m1 0h3m1 0h1m4 0h4m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m1 0h3m-45 1h1m5 0h1m4 0h2m2 0h1m2 0h5m1 0h2m1 0h2m2 0h2m1 0h2m3 0h3m-42 1h7m1 0h1m3 0h1m3 0h1m2 0h1m2 0h3m1 0h3m1 0h2m4 0h3m2 0h1m1 0h1"/></svg><b>School location</b><span>Google Maps</span></a><a href="https://www.instagram.com/v_c_a_kuchaman_city/" target="_blank" rel="noopener"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0b2468" d="M4 4.5h7m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m4 0h1m3 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h5m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m6 0h3m1 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m-24 1h1m4 0h3m3 0h1m1 0h1m1 0h2m4 0h4m5 0h2m-33 1h1m1 0h1m1 0h2m1 0h3m2 0h3m1 0h4m1 0h1m1 0h1m4 0h3m-31 1h1m4 0h2m1 0h3m6 0h1m2 0h3m1 0h1m3 0h1m1 0h1m-31 1h3m2 0h1m2 0h1m3 0h1m3 0h1m5 0h2m1 0h1m1 0h5m-31 1h4m1 0h3m3 0h1m2 0h5m4 0h1m1 0h2m-25 1h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h4m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m4 0h2m1 0h2m1 0h1m-32 1h2m1 0h2m4 0h3m4 0h2m2 0h1m2 0h3m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m3 0h2m2 0h1m2 0h1m1 0h1m3 0h4m1 0h5m2 0h2m1 0h1m-32 1h1m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m1 0h5m3 0h1m1 0h2m1 0h1m-32 1h1m1 0h2m2 0h1m3 0h2m3 0h1m2 0h1m2 0h2m1 0h2m1 0h5m-31 1h1m1 0h4m2 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h2m3 0h4m-31 1h1m3 0h5m1 0h1m3 0h2m1 0h2m1 0h3m2 0h1m2 0h1m2 0h1m-32 1h1m1 0h1m1 0h1m3 0h1m2 0h1m3 0h3m1 0h1m5 0h2m2 0h2m1 0h1m-33 1h3m3 0h1m1 0h3m4 0h2m1 0h2m3 0h6m1 0h1m-23 1h4m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m6 0h3m1 0h3m2 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h3m1 0h1m7 0h2m1 0h6m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h4m1 0h2m1 0h1m1 0h3m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m2 0h2m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h4m1 0h2m1 0h2m2 0h5m-31 1h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h6m3 0h1"/></svg><b>Instagram</b><span>@v_c_a_kuchaman_city</span></a></div><p><b>Virat Children Academy</b></p><p>Narayanpura, Railway Station Road, Kuchaman City, Dist. Didwana-Kuchaman (341508)</p><p>Mobile: <a class="tel" href="tel:+919571133669">95711-33669</a>, <a class="tel" href="tel:+919571733669">95717-33669</a></p></div></footer>
 <button type="button" class="prt" id="pr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span>Print</span></button>
-<div id="quote" role="dialog" aria-modal="true" aria-label="Fee quotation" hidden><div class="qbar"><p id="qmsg" role="status">This slip prints on one A4 page.</p><button type="button" class="prt" id="qprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span>Print</span></button><button type="button" class="prt" id="qnew" hidden>New slip</button><button type="button" id="qclose">Close</button></div>
-<article id="slip"><header><img src="img/logo.webp" width="520" height="428" alt=""><div><h2>Virat Children Academy</h2><p>Narayanpura, Railway Station Road, Kuchaman City, Dist. Didwana-Kuchaman (341508)</p><p>Mobile: 95711-33669, 95717-33669</p></div><div class="q"><b>Fee Quotation</b><p>Session 2027-28</p><p>Date: <span id="qdate"></span></p></div></header><div id="qbody" style="display:contents"></div><div class="rm"><b>Remarks</b></div></article></div>
+<div id="quote" role="dialog" aria-modal="true" aria-label="Fee quotation" hidden><div class="qbar"><p id="qmsg" role="status">This slip prints on one A4 page.</p><button type="button" class="prt" id="qprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span>Print</span></button><button type="button" class="prt" id="qsave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Download</span></button><button type="button" class="prt" id="qnew" hidden>New slip</button><button type="button" id="qclose">Close</button></div>
+<article id="slip"><header><img src="img/logo.webp" width="520" height="428" alt=""><div><h2>Virat Children Academy</h2><p>Narayanpura, Railway Station Road, Kuchaman City, Dist. Didwana-Kuchaman (341508)</p><p>Mobile: 95711-33669, 95717-33669</p></div><div class="q"><b>Fee Quotation</b><p>Session 2027-28</p><p>Date: <span id="qdate"></span></p><p id="qby"></p></div></header><div id="qbody" style="display:contents"></div><div class="rm"><b>Remarks</b></div></article></div>
 <dialog aria-label="Enlarged page"><header><span>Tap the page to zoom</span><button type="button">Close</button></header><div class="view"><img alt=""></div></dialog>
 <script>
 {
@@ -239,6 +239,7 @@ const INST=['I Installment (Admission Time)','II Installment (July)','III Instal
 const TAG='ये आपके बच्चे की फीस है',TAGH='ये आपके बच्चे की हॉस्टल फीस है';
 const INFO=['child','father','mobile','place'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const by=()=>window.JOB?.by||window.COUNTER?.name||'';      /* who at the counter made this registration */
 let changed=null;      /* app.js: saves the choices in the school's own list */
 const show=b=>{all('.board').forEach(x=>x.hidden=x.id!==b);all('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b))};
 const ready=()=>!!(S.ok&&S.cls&&S.board&&(S.board==='cbse'||S.medium));
@@ -269,7 +270,8 @@ function count(to){
 function draw(){
   changed?.();
   for(const k of INFO)if($(k).value!==S[k])$(k).value=S[k];
-  $('info').hidden=S.ok;$('kid').hidden=$('steps').hidden=!S.ok;$('kidt').innerHTML=`<b>${esc(S.child)}</b><br>${hi('Father:')} ${esc(S.father)} | ${esc(S.mobile)} | ${esc(S.place)}`;
+  document.body.classList.toggle('locked',!S.ok);      /* no fee anywhere on the page before the details are filled in */
+  $('info').hidden=S.ok;$('kid').hidden=$('steps').hidden=!S.ok;$('kidt').innerHTML=`<b>${esc(S.child)}</b><br>${hi('Father:')} ${esc(S.father)} | ${esc(S.mobile)} | ${esc(S.place)}${by()?`<br><span class="by">Registered by ${esc(by())}</span>`:''}`;
   const c=D.cls.find(x=>x.id===S.cls),nur=!!c&&c.h<0;
   if(nur)S.stay='day';
   for(const k of['cls','board','medium','stay','adm','other'])all(`input[name=${k}]`).forEach(r=>r.checked=r.value===S[k]);
@@ -300,9 +302,9 @@ function draw(){
   const mon=r.month?`<p class="mon">+ ${rs(r.month)} ${hi('a month')} <span>(${games.filter(g=>g[1]!=='Free').map(g=>esc(g[0])).join(', ')})</span></p>`:'';
   const gl=games.map(g=>L('Sports Academy: '+esc(g[0]),g[1]==='Free'?'Free':rs(g[1]),'',g[1]==='Free'?'':'<small>a month</small>')).join('');
   const done=S.sport.length>0;$('wait2').hidden=done;$('sum').hidden=!done;
-  $('sum').innerHTML=`<div class="top"><img src="img/logo.webp" alt="" width="520" height="428"><div><b>Virat Children Academy</b><span>Annual Fee Structure 2027-28</span></div></div><div class="body"><p class="who">${who} | ${host?'Hosteller':'Day Scholar'}</p>`+
+  $('sum').innerHTML=`<div class="top"><img src="img/logo.webp" alt="" width="520" height="428"><div><b>Virat Children Academy</b><span>Annual Fee Structure 2027-28</span></div>${by()?`<em class="by">Registered by<b>${esc(by())}</b></em>`:''}</div><div class="body"><p class="who">${who} | ${host?'Hosteller':'Day Scholar'}</p>`+
     `<p class="lab">${hi('Total fee for the year')}</p><p class="big" data-total>${rs(shown||r.total)}</p>${mon}<h4>${host?'School and hostel installments':'School fee installments'}</h4>${split(r.inst)}`+
-    `<h4>What is in the total</h4><dl>${t}${L(hi('Total fee for the year'),rs(r.total),'tot')}${gl}</dl>${r.month?'<p class="end">Monthly sports fees are not added to the total for the year.</p>':''}<button type="button" class="prt" data-slip>${$('pr').innerHTML}</button><a class="go" href="#full">See my row in the full structure</a></div>`;
+    `<h4>What is in the total</h4><dl>${t}${L(hi('Total fee for the year'),rs(r.total),'tot')}${gl}</dl>${r.month?'<p class="end">Monthly sports fees are not added to the total for the year.</p>':''}<div class="acts"><button type="button" class="prt" data-slip>${$('pr').innerHTML}</button>${$('qsave')?`<button type="button" class="prt" data-save>${$('qsave').innerHTML}</button>`:''}</div><a class="go" href="#full">See my row in the full structure</a></div>`;
   $('barm').innerHTML=r.month?`+ ${rs(r.month)} ${hi('a month')}`:'';
   count(r.total);marks(r);
 }
@@ -358,7 +360,7 @@ const NEED={child:'Please write your child’s name.',father:'Please write the f
 const flag=(k,bad)=>{$(k).setAttribute('aria-invalid',bad);$('e-'+k).hidden=!bad;$('e-'+k).textContent=bad?NEED[k]:''};
 $('info').addEventListener('input',e=>{S[e.target.name]=e.target.value;if(e.target.getAttribute('aria-invalid')==='true')flag(e.target.name,false)});
 $('info').addEventListener('submit',e=>{
-  e.preventDefault();const v=Object.fromEntries(INFO.map(k=>[k,k==='mobile'?phone($(k).value):tidy($(k).value)])),bad=INFO.filter(k=>!v[k]);
+  e.preventDefault();const v=Object.fromEntries(INFO.map(k=>[k,k==='mobile'?phone($(k).value):tidy($(k).value)])),bad=INFO.filter(k=>k==='mobile'?!v[k]:!/\p{L}[\p{L}\p{M}]/u.test(v[k]));      /* a real word, not only a dot or a number */
   INFO.forEach(k=>flag(k,bad.includes(k)));if(bad.length)return $(bad[0]).focus();
   Object.assign(S,v,{ok:true});draw();$('kid').scrollIntoView({block:'start'});
 });
@@ -369,6 +371,7 @@ function slip(){
   const r=calc(),{f,h,ch,host,games}=r,row=(a,v,k='')=>`<tr class="${k}"><th scope="row" colspan="${v.length>1?1:4}">${a}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`,d=(a,b,k='')=>`<div class="${k}"><dt>${a}</dt><dd>${b}</dd></div>`;
   const must=host?' <em>(Compulsory)</em>':'',rq=host?'rq':'',paid=games.filter(g=>g[1]!=='Free').length;
   $('qdate').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('qby').textContent=by()?'Registered by: '+by():'';
   $('qbody').innerHTML=`<div class="kidn"><div><span>Student’s Name</span><b>${esc(S.child)}</b></div></div><dl class="ds">`+
     d('Father’s Name',esc(S.father))+d('Mobile',esc(S.mobile))+d('From',esc(S.place),'w')+
     d('Class',esc(r.c.name.replace(/^Class /,'')))+d('Board',S.board.toUpperCase()+(S.board==='rbse'?S.medium==='en'?', English Medium':', '+hi('Hindi Medium'):''))+
@@ -386,8 +389,9 @@ const quote=$('quote'),sheet=document.createElement('style');sheet.textContent='
 const fit=()=>{if(quote.hidden)return;const w=(quote.clientWidth-16)/794,h=(innerHeight-quote.firstElementChild.offsetHeight-16)/1043;$('slip').style.zoom=Math.min(1,w,Math.max(h,.85))};
 const rest=on=>[...document.body.children].forEach(x=>{if(x!==quote&&x.tagName!=='SCRIPT')x.inert=on});
 /* opened from the school's computer (print-app/server.py sets window.DIRECT, on phones too): the slip goes straight to the school's printer, with no print window */
+const say=(t,bad)=>{$('qmsg').textContent=t;$('qmsg').classList.toggle('bad',!!bad)};
 async function out(){
-  const b=$('qprint');if(b.disabled)return;b.disabled=true;const say=(t,bad)=>{$('qmsg').textContent=t;$('qmsg').classList.toggle('bad',!!bad)};
+  const b=$('qprint');if(b.disabled)return;b.disabled=true;
   if(window.DIRECT){say('Sending the slip to the printer…');const r=await direct();say(r.text,!r.ok);b.querySelector('span').textContent=r.ok?'Print again':'Try again';$('qnew').hidden=!r.ok&&r.again!==false;b.disabled=r.again===false;return}
   await Promise.all([document.fonts?.ready,$('slip').querySelector('img').decode().catch(()=>{})]);await new Promise(r=>setTimeout(r,250));
   if(!quote.hidden)print();
@@ -395,8 +399,8 @@ async function out(){
 }
 function openSlip(){back=document.activeElement;slip();quote.hidden=false;document.body.classList.add('quoting');document.head.append(sheet);rest(true);document.documentElement.style.overflow='hidden';const p=$('slip'),m=p.querySelector('.rm');p.classList.remove('tight');if(m.offsetTop+m.offsetHeight>p.clientHeight-36)p.classList.add('tight');fit();quote.scrollTop=0;$('qclose').focus()}
 function closeSlip(){quote.hidden=true;document.body.classList.remove('quoting');sheet.remove();rest(false);document.documentElement.style.overflow='';back?.focus?.({preventScroll:true})}
-document.addEventListener('click',e=>{if(e.target.closest('#pr,[data-slip]')){changed?.(true);openSlip();if($('qprint'))out()}});
-$('qclose').addEventListener('click',closeSlip);$('qprint')?.addEventListener('click',out);$('qnew')?.addEventListener('click',()=>location.reload());addEventListener('resize',fit);
+document.addEventListener('click',e=>{if(e.target.closest('#pr,[data-slip]')){changed?.(true);openSlip();if($('qprint'))out()}else if(e.target.closest('[data-save]')){openSlip();savePdf()}});
+$('qclose').addEventListener('click',closeSlip);$('qprint')?.addEventListener('click',out);$('qnew')?.addEventListener('click',()=>{if(!window.COUNTER)return location.reload();closeSlip();$('cnew').click()});addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!quote.hidden)closeSlip()});
 
 const box=document.querySelector('dialog'),view=box.querySelector('.view'),img=view.querySelector('img');
@@ -408,26 +412,32 @@ const go=()=>{const h=location.hash.slice(1),b=h.match(/^(cbse|rbse)/);if(b){sho
 addEventListener('hashchange',go);
 const start=d=>{for(const k in S)if(typeof d?.[k]===typeof S[k])S[k]=d[k];if(S.board)show(S.board);draw()};
 start({});go();if(window.JOB){start({...JOB,ok:true});openSlip()}
-const VERSION="f7e33c51cec7";
+const VERSION="77ce5593c8c1";
 /* ---- only on the school's own website: home-screen app and updates that arrive by themselves ---- */
-if('serviceWorker' in navigator&&!window.DIRECT&&!window.JOB&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-const mem={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+if('serviceWorker' in navigator&&!window.DIRECT&&!window.JOB&&!window.COUNTER&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+const PRE=window.COUNTER?'c-':'',mem={get(k){try{return sessionStorage.getItem(PRE+k)}catch{return null}},set(k,v){try{sessionStorage.setItem(PRE+k,v)}catch{}},del(k){try{sessionStorage.removeItem(PRE+k)}catch{}}};
 /* the school's own list: from Continue on, the details and choices are saved in the school's Google Sheet. Its address is in sheet.js; without it nothing is sent */
 const LIST=!window.JOB&&/^https?:$/.test(location.protocol)&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SHEET||'')?window.SHEET:'';
-let entry=null,saved='',sending=false,wait=0,fails=0;
-if(LIST)$('why').textContent='When you press Continue, these details and your choices are saved in the school’s own list. Only the school can see it.';
+let entry=null,sending=false,wait=0,fails=0;
+const done=new Map(),pending=new Map();try{for(const[k,v]of JSON.parse(mem.get('pending')||'[]'))pending.set(k,v)}catch{}      /* what Google has, and what still has to go there (id -> the line as text) */
+if(LIST)$('why').textContent=window.COUNTER?'When you press Continue, this registration is saved under your name.':'When you press Continue, these details and your choices are saved in the school’s own list. Only the school can see it.';
 const kept=mem.get('keep');if(kept){mem.del('keep');try{entry=JSON.parse(mem.get('entry'));start(JSON.parse(kept))}catch{}}
 function record(){
-  if(!entry||entry.child!==S.child){entry={id:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),child:S.child,slip:false};mem.set('entry',JSON.stringify(entry))}      /* another child: a new line in the list */
+  if(!entry||entry.child!==S.child&&!window.COUNTER){entry={id:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),child:S.child,slip:false};mem.set('entry',JSON.stringify(entry))}      /* another child: a new line in the list. At the counter only “New registration” makes a new line */
   const o={id:entry.id,child:S.child,father:S.father,mobile:S.mobile,place:S.place};if(!ready())return o;
   const r=calc();return{...o,cls:r.c.name,board:S.board,medium:S.board==='rbse'?S.medium:'',stay:S.stay,adm:r.host?'':S.adm,other:r.move?S.other:'',sports:S.sport.includes('none')?['No sports']:r.games.map(g=>g[0]),total:r.total,month:r.month,slip:entry.slip};
 }
+function note(){if(S.ok){const o=record(),t=JSON.stringify(o);done.get(o.id)===t?pending.delete(o.id):pending.set(o.id,t)}mem.set('pending',JSON.stringify([...pending]))}
 async function save(leaving){
-  clearTimeout(wait);if(!LIST||!S.ok||(sending&&!leaving))return;
-  const o=record(),now=JSON.stringify(o);if(now===saved)return;sending=true;let ok=false;
-  try{const r=await(await fetch(LIST,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({do:'save',n:Date.now(),...o}),keepalive:true,signal:AbortSignal.timeout?.(40000)})).json();ok=r.ok||r.why==='bad'}catch{}
-  sending=false;clearTimeout(wait);if(ok){saved=now;fails=0}else if(++fails>20)return;
-  if(S.ok&&JSON.stringify(record())!==saved)wait=setTimeout(save,ok?1500:[4,6,10,15,30][Math.min(fails,5)-1]*1000);
+  clearTimeout(wait);if(!LIST)return;note();if(window.COUNTER&&!COUNTER.token||sending&&!leaving)return;
+  const now=leaving?[...pending]:[...pending].slice(0,1);if(!now.length)return;sending=true;let ok=false,why='';if(window.COUNTER)COUNTER.state(pending.size);
+  await Promise.all(now.map(async([id,t])=>{
+    let r={};try{r=await(await fetch(LIST,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({do:'save',n:Date.now(),...JSON.parse(t),...window.COUNTER&&{token:COUNTER.token}}),keepalive:true,signal:AbortSignal.timeout?.(40000)})).json()}catch{}
+    if(r.ok||r.why==='bad'){ok=true;done.set(id,t);if(pending.get(id)===t)pending.delete(id)}why=r.why||why;
+  }));
+  sending=false;clearTimeout(wait);note();fails=ok?0:fails+1;
+  if(window.COUNTER){if(why==='login')return COUNTER.lost();COUNTER.state(pending.size,why==='bad'?why:'')}
+  if(pending.size&&fails<=(window.COUNTER?1e9:20))wait=setTimeout(save,ok?1500:[4,6,10,15,30][Math.min(fails,5)-1]*1000);
 }
 if(LIST){
   changed=slip=>{if(slip&&S.ok){record();entry.slip=true;mem.set('entry',JSON.stringify(entry))}clearTimeout(wait);wait=setTimeout(save,slip?100:2000)};changed();
@@ -440,18 +450,72 @@ const fresh=async()=>{
 };
 document.addEventListener('visibilitychange',fresh);addEventListener('online',fresh);
 const inApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(navigator.userAgent);
-$('app').hidden=inApp||location.protocol==='file:'||!!window.DIRECT?.pc;$('app-ios').hidden=android;$('app-android').hidden=ios;
-let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('add').hidden=false});
-$('add').addEventListener('click',async()=>{if(!ask)return;ask.prompt();const c=await ask.userChoice;ask=null;$('add').hidden=true;if(c.outcome==='accepted')$('app').hidden=true});
-addEventListener('appinstalled',()=>$('app').hidden=true);
+if($('app')){$('app').hidden=inApp||location.protocol==='file:'||!!window.DIRECT?.pc;$('app-ios').hidden=android;$('app-android').hidden=ios}
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('add'))$('add').hidden=false});
+$('add')?.addEventListener('click',async()=>{if(!ask)return;ask.prompt();const c=await ask.userChoice;ask=null;$('add').hidden=true;if(c.outcome==='accepted')$('app').hidden=true});
+addEventListener('appinstalled',()=>{if($('app'))$('app').hidden=true});
 /* straight to the school's printer: send the choices to the school's computer, which makes and prints the slip */
 async function direct(){
   let key=DIRECT.key;try{if(key)localStorage.setItem('k',key);else key=localStorage.getItem('k')||''}catch{}
   const stop=new AbortController(),t=setTimeout(()=>stop.abort(),110000);
   try{
-    const r=await fetch('print',{method:'POST',headers:{'Content-Type':'application/json','X-Key':key},signal:stop.signal,body:JSON.stringify({...S,total:calc().total,id:Date.now().toString(36)+Math.random().toString(36).slice(2)})});
+    const r=await fetch('print',{method:'POST',headers:{'Content-Type':'application/json','X-Key':key},signal:stop.signal,body:JSON.stringify({...S,total:calc().total,by:by(),id:Date.now().toString(36)+Math.random().toString(36).slice(2)})});
     return await r.json();
   }catch{return{ok:false,text:'The school computer did not answer. Please check that it is on and that this phone is on the school Wi-Fi.'}}finally{clearTimeout(t)}
 }
+
+/* ---- the slip as a PDF file, made here in the browser and sent nowhere: the slip on the screen is redrawn on one A4 page ---- */
+async function slipFile(){
+  const p=$('slip'),pic=p.querySelector('img');await Promise.all([document.fonts?.ready,pic.decode().catch(()=>{})]);
+  const K=2.6,c=document.createElement('canvas'),g=c.getContext('2d'),rg=document.createRange(),zoom=p.style.zoom;p.style.zoom=1;
+  try{
+    const o=p.getBoundingClientRect();c.width=Math.round(o.width*K);c.height=Math.round(o.height*K);g.scale(K,K);g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.textBaseline='alphabetic';
+    const put=(t,r,cs)=>{      /* one word, exactly where the page shows it */
+      if(cs.textTransform==='uppercase')t=t.toUpperCase();g.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.fillStyle=cs.color;
+      const m=g.measureText(t),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;g.save();g.translate(r.left-o.left,r.top-o.top+(r.height-a-d)/2+a);if(m.width>0&&Math.abs(m.width-r.width)>.3)g.scale(r.width/m.width,1);g.fillText(t,0,0);g.restore();
+    };
+    const words=(n,cs)=>{
+      for(const m of n.data.matchAll(/\S+/g)){
+        const at=(i,l)=>{rg.setStart(n,i);rg.setEnd(n,i+l);return[...rg.getClientRects()].filter(r=>r.width)},r=at(m.index,m[0].length);
+        if(r.length<2){if(r.length)put(m[0],r[0],cs);continue}
+        const cut=window.Intl?.Segmenter?[...new Intl.Segmenter().segment(m[0])].map(x=>x.segment):[...m[0]];let i=m.index;      /* a very long word that goes on in the next line */
+        for(const x of cut){const q=at(i,x.length);if(q.length)put(x,q[0],cs);i+=x.length}
+      }
+    };
+    const draw=e=>{
+      const cs=getComputedStyle(e);if(cs.display==='none')return;const r=e.getBoundingClientRect(),x=r.left-o.left,y=r.top-o.top,w=r.width,h=r.height;
+      if(w&&h){
+        if(!/^transparent$|, 0\)$/.test(cs.backgroundColor)&&e!==p){g.fillStyle=cs.backgroundColor;g.fillRect(x,y,w,h)}
+        const mid=/^(TABLE|TH|TD)$/.test(e.tagName),side=s=>cs[`border${s}Style`]==='none'?0:parseFloat(cs[`border${s}Width`])||0,T=side('Top'),R=side('Right'),B=side('Bottom'),L=side('Left'),k=b=>mid?0:b/2;
+        const line=(b,s,...q)=>{if(!b)return;g.beginPath();g.lineWidth=b;g.strokeStyle=cs[`border${s}Color`];g.setLineDash(cs[`border${s}Style`]==='dotted'?[b,b*1.6]:[]);g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.stroke();g.setLineDash([])};
+        const round=parseFloat(cs.borderTopLeftRadius);
+        if(round&&T&&g.roundRect){g.beginPath();g.lineWidth=T;g.strokeStyle=cs.borderTopColor;g.roundRect(x+T/2,y+T/2,w-T,h-T,round);g.stroke()}
+        else{line(T,'Top',x,y+k(T),x+w,y+k(T));line(R,'Right',x+w-k(R),y,x+w-k(R),y+h);line(B,'Bottom',x,y+h-k(B),x+w,y+h-k(B));line(L,'Left',x+k(L),y,x+k(L),y+h)}
+        if(e.tagName==='IMG'){g.drawImage(e,x,y,w,h);return}
+        if(e.tagName==='LI'){rg.selectNodeContents(e);const q=rg.getClientRects()[0];if(q){g.beginPath();g.fillStyle='#94701f';g.arc(q.left-o.left-9,q.top-o.top+q.height/2+.5,1.9,0,7);g.fill()}}
+      }
+      for(const n of e.childNodes)n.nodeType===3?words(n,cs):n.nodeType===1&&draw(n);
+    };
+    draw(p);
+  }finally{p.style.zoom=zoom}
+  const jpg=new Uint8Array(await(await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('picture')),'image/jpeg',.93))).arrayBuffer());
+  const te=new TextEncoder,out=[],at=[];let n=0;const add=x=>{const b=typeof x==='string'?te.encode(x):x;out.push(b);n+=b.length},obj=(i,...x)=>{at[i]=n;add(i+' 0 obj\n');x.forEach(add);add('\nendobj\n')};
+  const W=595.28,H=841.89,h=H*276/297,draw=`q ${W} 0 0 ${h.toFixed(2)} 0 ${((H-h)/2).toFixed(2)} cm /S Do Q`;
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</S 4 0 R>>>>/Contents 5 0 R>>`);
+  obj(4,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`,jpg,'\nendstream');obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+  const x=n;add(`xref\n0 6\n0000000000 65535 f \n${[1,2,3,4,5].map(i=>String(at[i]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new File(out,`fee-slip-${S.child.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}.pdf`,{type:'application/pdf'});
+}
+async function savePdf(){
+  const b=$('qsave');if(b.disabled)return;b.disabled=true;say('Making the file…');
+  try{
+    const f=await slipFile();
+    if(/; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent))say('This app cannot save files. Please open this page in Chrome or Safari and press Download there.',true);
+    else if(ios&&inApp&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});say('Done.')}      /* an iPhone home-screen page has no downloads: “Save to Files” is in this list */
+    else{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('The slip is saved as a PDF. Please look in Downloads.')}
+  }catch(e){e?.name==='AbortError'?say('The slip was not saved.'):say('The file could not be made. Please press Download again.',true)}
+  b.disabled=false;
+}
+$('qsave').addEventListener('click',savePdf);
 }
 </script></body></html>
