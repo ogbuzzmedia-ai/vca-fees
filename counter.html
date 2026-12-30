@@ -254,7 +254,7 @@ const FREE=D.cbse.sp.flatMap((g,i)=>g[1]==='Free'&&!D.always.includes(''+i)?[''+
 const basic=()=>FREE.every(i=>S.sport.includes(i)),order=a=>[...new Set(a)].sort((x,y)=>x-y);      /* S.sport: what was chosen; the compulsory activities (D.always) come on top by themselves */
 const INFO=['child','father','mobile','place'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const AGENT=!!window.COUNTER;      /* Print and Download are only for agents who log in (counter.html), never on the parents' page */
+const AGENT=!!window.COUNTER;      /* Print is only for agents who log in (counter.html); parents have Download alone */
 const by=()=>window.JOB?.by||window.COUNTER?.name||'';      /* who at the counter made this registration */
 let changed=null;      /* app.js: saves the choices in the school's own list */
 const show=b=>{all('.board').forEach(x=>x.hidden=x.id!==b);all('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b))};
@@ -320,7 +320,7 @@ function draw(){
   const done=S.sport.length>0;$('wait2').hidden=done;$('sum').hidden=!done;
   $('sum').innerHTML=`<div class="top"><img src="img/logo.webp" alt="" width="520" height="428"><div><b>Virat Children Academy</b><span>Annual Fee Structure 2027-28</span></div>${by()?`<em class="by">Registered by<b>${esc(by())}</b></em>`:''}</div><div class="body"><p class="who">${who} | ${host?'Hosteller':'Day Scholar'}</p>`+
     `<p class="lab">${hi('Total fee for the year')}</p><p class="big" data-total>${rs(shown||r.total)}</p><h4>${host?'School and hostel installments':'School fee installments'}</h4>${split(r.inst)}`+
-    `<h4>What is in the total</h4><dl>${t}${L(hi('Total fee for the year'),rs(r.total),'tot')}</dl>${AGENT?`<div class="acts"><button type="button" class="prt" data-slip>${$('pr').innerHTML}</button>${$('qsave')?`<button type="button" class="prt" data-save>${$('qsave').innerHTML}</button>`:''}</div>`:''}<a class="go" href="#full">See my row in the full structure</a></div>`;
+    `<h4>What is in the total</h4><dl>${t}${L(hi('Total fee for the year'),rs(r.total),'tot')}</dl><div class="acts">${AGENT?`<button type="button" class="prt" data-slip>${$('pr').innerHTML}</button>`:''}${$('qsave')?`<button type="button" class="prt" data-save>${$('qsave').innerHTML}</button>`:''}</div><a class="go" href="#full">See my row in the full structure</a></div>`;
   count(r.total);marks(r);
 }
 
@@ -415,6 +415,7 @@ async function out(){
 function openSlip(){back=document.activeElement;slip();quote.hidden=false;document.body.classList.add('quoting');document.head.append(sheet);rest(true);document.documentElement.style.overflow='hidden';const p=$('slip'),m=p.querySelector('.rm');p.classList.remove('tight');if(m.offsetTop+m.offsetHeight>p.clientHeight-36)p.classList.add('tight');fit();quote.scrollTop=0;$('qclose').focus()}
 function closeSlip(){quote.hidden=true;document.body.classList.remove('quoting');sheet.remove();rest(false);document.documentElement.style.overflow='';back?.focus?.({preventScroll:true})}
 document.addEventListener('click',e=>{if(e.target.closest('#pr,[data-slip]')){changed?.(true);openSlip();if($('qprint'))out()}else if(e.target.closest('[data-save]')){openSlip();savePdf()}});
+if($('qprint'))$('qprint').hidden=!AGENT;
 $('qclose').addEventListener('click',closeSlip);$('qprint')?.addEventListener('click',out);$('qnew')?.addEventListener('click',()=>{if(!window.COUNTER)return location.reload();closeSlip();$('cnew').click()});addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!quote.hidden)closeSlip()});
 
@@ -427,7 +428,7 @@ const go=()=>{const h=location.hash.slice(1),b=h.match(/^(cbse|rbse)/);if(b){sho
 addEventListener('hashchange',go);
 const start=d=>{for(const k in S)if(typeof d?.[k]===typeof S[k])S[k]=d[k];S.sport=S.sport.filter(x=>D.cbse.sp[x]&&!D.always.includes(x));if(S.board)show(S.board);draw()};
 start({});go();if(window.JOB){start({...JOB,ok:true});openSlip()}
-const VERSION="ce8d977969a5";
+const VERSION="8239bc666513";
 /* ---- only on the school's own website: home-screen app and updates that arrive by themselves ---- */
 if('serviceWorker' in navigator&&!window.DIRECT&&!window.JOB&&!window.COUNTER&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 const PRE=window.COUNTER?'c-':'',mem={get(k){try{return sessionStorage.getItem(PRE+k)}catch{return null}},set(k,v){try{sessionStorage.setItem(PRE+k,v)}catch{}},del(k){try{sessionStorage.removeItem(PRE+k)}catch{}}};
